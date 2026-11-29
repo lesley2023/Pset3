@@ -986,6 +986,23 @@ Stacking over $j$ gives $\Et[M_{t+1}\xr]=0$. Thus the pricing conditions are
 \]
 with $M_{t+1}=e^{m_{t+1}}$ and
 $m_{t+1}=a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1}$.
+
+We have established that $\Et[M_{t+1}R_{w,t+1}]=1$ and
+$\Et[M_{t+1}\xr]=0$. It follows that
+\begin{align*}
+1=\Et[M_{t+1}R_{w,t+1}]
+&=\Et[M_{t+1}R_{o,t+1}]
++\wt'\Et[M_{t+1}\xr]\\
+&=\Et[M_{t+1}R_{o,t+1}].
+\end{align*}
+Moreover, $R_{j,t+1}=R_{o,t+1}+xR_{j,t+1}$, so
+\[
+\Et[M_{t+1}R_{j,t+1}]
+=\Et[M_{t+1}R_{o,t+1}]+\Et[M_{t+1}xR_{j,t+1}]=1.
+\]
+Thus the SDF prices both the baseline asset and every asset $j$, without
+requiring the baseline asset to be risk-free.
+
 \clearpage
 \subsection*{Conditional lognormal pricing}
 By assumption, $(r_w,vw,r_j)$ are jointly normal conditional on
