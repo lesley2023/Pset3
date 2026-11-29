@@ -1070,4 +1070,134 @@ Thus,
 \end{align*}
 where $xr_{j,t+1}=r_{j,t+1}-r_{o,t+1}$.
 
+\clearpage
+\section*{Question 2(b)}
+\subsection*{Rewriting the pricing equation}
+From Question 2(a),
+\[
+\Et[xr_j]+\tfrac12\bigl(\Vt[r_j]-\Vt[r_o]\bigr)
+=\gamma\Ct(r_w,xr_j)+(\gamma-1)\Ct(vw,xr_j),
+\]
+where $xr_{j,t}=r_{j,t}-r_{o,t}$. Since $r_j=r_o+xr_j$,
+\begin{align*}
+\Vt[r_j]&=\Vt[r_o]+\Vt[xr_j]+2\Ct(r_o,xr_j),\\
+\tfrac12\bigl(\Vt[r_j]-\Vt[r_o]\bigr)
+&=\tfrac12\Vt[xr_j]+\Ct(r_o,xr_j).
+\end{align*}
+Also, $r_w=r_o+xr_w$ gives
+\[
+\Ct(r_w,xr_j)=\Ct(r_o,xr_j)+\Ct(xr_w,xr_j).
+\]
+Substituting these expressions,
+\begin{align*}
+\Et[xr_j]+\tfrac12\Vt[xr_j]+\Ct(r_o,xr_j)
+&=\gamma\Ct(r_o,xr_j)+\gamma\Ct(xr_w,xr_j)\\
+&\quad+(\gamma-1)\Ct(vw,xr_j),\\
+\Et[xr_j]+\tfrac12\Vt[xr_j]
+&=\gamma\Ct(xr_w,xr_j)\\
+&\quad+(\gamma-1)\bigl[\Ct(vw,xr_j)+\Ct(r_o,xr_j)\bigr].
+\tag{Q2b.1}\label{eq:q2b-rewrite}
+\end{align*}
+\subsection*{Applying the wealth-return approximation}
+Using the approximation in Equation (2.6),
+\[
+r_{w,t+1}\approx r_{o,t+1}
++\boldsymbol\varpi_{w,t}'\boldsymbol{xr}_{t+1}
++\tfrac12\boldsymbol\varpi_{w,t}'\operatorname{diag}(\Sigma_{xr,t})
+-\tfrac12\boldsymbol\varpi_{w,t}'\Sigma_{xr,t}\boldsymbol\varpi_{w,t}.
+\]
+Thus,
+\[
+xr_{w,t+1}\approx\boldsymbol\varpi_{w,t}'\boldsymbol{xr}_{t+1}+A_t,
+\qquad
+A_t=\tfrac12\boldsymbol\varpi_{w,t}'\operatorname{diag}(\Sigma_{xr,t})
+-\tfrac12\boldsymbol\varpi_{w,t}'\Sigma_{xr,t}\boldsymbol\varpi_{w,t}.
+\]
+Equivalently,
+\[
+xr_{w,t+1}\approx\sum_{k=1}^J\varpi_{w,k,t}xr_{k,t+1}+A_t,
+\qquad
+\Ct(xr_w,xr_j)\approx\sum_{k=1}^J\varpi_{w,k,t}\Ct(xr_{k,t+1},xr_j).
+\]
+Substituting into \eqref{eq:q2b-rewrite},
+\begin{align*}
+\Et[xr_j]+\tfrac12\Vt[xr_j]
+&\approx\gamma\sum_{k=1}^J\varpi_{w,k,t}\Ct(xr_{k,t+1},xr_j)\\
+&\quad+(\gamma-1)\bigl[\Ct(vw,xr_j)+\Ct(r_o,xr_j)\bigr].
+\end{align*}
+\clearpage
+\subsection*{Stacking the equations and solving for the allocation}
+Stacking over $j=1,\ldots,J$, we have
+\[
+\begin{pmatrix}\Et[xr_1]\\\vdots\\\Et[xr_J]\end{pmatrix}
+=\Et[\boldsymbol{xr}],\qquad
+\begin{pmatrix}\Vt[xr_1]\\\vdots\\\Vt[xr_J]\end{pmatrix}
+=\operatorname{diag}(\Sigma_{xr,t}),
+\]
+and
+\[
+\begin{pmatrix}
+\sum_k\varpi_{w,k,t}\Ct(xr_k,xr_1)\\\vdots\\
+\sum_k\varpi_{w,k,t}\Ct(xr_k,xr_J)
+\end{pmatrix}
+=\Sigma_{xr,t}\boldsymbol\varpi_{w,t}.
+\]
+Consequently,
+\begin{align*}
+\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
+&\approx\gamma\Sigma_{xr,t}\boldsymbol\varpi_{w,t}\\
+&\quad+(\gamma-1)\bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr],\\
+\gamma\Sigma_{xr,t}\boldsymbol\varpi_{w,t}
+&\approx\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})\\
+&\quad-(\gamma-1)\bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr].
+\end{align*}
+Suppose $\Sigma_{xr,t}$ is invertible. Then
+\begin{align*}
+\boldsymbol\varpi_{w,t}
+&\approx\frac1\gamma\Sigma_{xr,t}^{-1}
+\bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})\bigr]\\
+&\quad+\left(\frac1\gamma-1\right)\Sigma_{xr,t}^{-1}
+\bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr]\\
+% Literal transcription: the following handwritten regrouping inserts
+% an additional Sigma inverse within the bracket of the myopic term.
+&=\frac1\gamma\Sigma_{xr,t}^{-1}
+\bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
++(1-\gamma)\Sigma_{xr,t}^{-1}\Ct(r_o,\boldsymbol{xr})\bigr]\\
+&\quad+\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr}).
+\end{align*}
+The notes identify
+\[
+\boldsymbol\varpi_{w,t}^{\mathrm{myopic}}
+=\frac1\gamma\Sigma_{xr,t}^{-1}
+\bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
++(1-\gamma)\Sigma_{xr,t}^{-1}\Ct(r_o,\boldsymbol{xr})\bigr].
+\]
+Thus the allocation is written as
+\begin{align*}
+\boldsymbol\varpi_{w,t}\approx{}&
+\underbrace{\frac1\gamma\Sigma_{xr,t}^{-1}
+\bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
++(1-\gamma)\Sigma_{xr,t}^{-1}\Ct(r_o,\boldsymbol{xr})\bigr]}
+_{\text{Myopic demand}}\\
+&+\underbrace{\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}
+\Ct(vw,\boldsymbol{xr})}_{\text{Intertemporal hedging demand}}.
+\end{align*}
+\clearpage
+\subsection*{Interpretation of the demands}
+\textbf{Myopic demand.} This is the optimal allocation for a myopic investor
+who only cares about maximizing demand for the next period.
+
+\textbf{Intertemporal hedging demand.} This concerns what happens to future
+investment opportunities.
+
+If $\gamma>1$, then $(1-\gamma)/\gamma<0$. The notes give the sign cases
+\[
+\begin{cases}
+\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr})>0
+&\Longrightarrow\quad \boldsymbol\varpi_{w,t}^{\mathrm{hedging}}<0,\\[4pt]
+\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr})<0
+&\Longrightarrow\quad \boldsymbol\varpi_{w,t}^{\mathrm{hedging}}>0.
+\end{cases}
+\]
+
 \end{document}

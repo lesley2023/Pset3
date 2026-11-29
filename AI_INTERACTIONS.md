@@ -438,3 +438,20 @@
 - **Assistance category:** Checking mathematics and completeness; notation feedback.
 - **Grouping:** Separate traceable review; no subsequent requests grouped.
 - **After commit:** The commit containing this entry records the after-interaction state; locate with `git log`.
+
+
+## 2026-11-29 — Q2(b): OCR allocation derivation and demand interpretation
+
+- **Student prompt:** “I added my answer for Q2b, Problem Sets/Pset3/handwritten_notes/Pset3Q2.pdf can you updated the [pset3_solution.tex](pset3_solution.tex) based on what I update for my solution for Q2b?”
+- **Purpose:** Transcribe the new handwritten Q2(b) into the solution and regenerate the PDF.
+- **Before commit:** `cd514208cb83753af42f911877259774eb25aca9`, recording the updated handwritten PDF before substantive work.
+- **Files inspected:** `handwritten_notes/Pset3Q2.pdf` new page 5 visually at overview/enlarged resolution; current `pset3_solution.tex`; compiled new Q2(b) pages 20–22 visually; build log/Git status. Existing TP/PDF skill and course policy retained from session context.
+- **Assistance:** Transcribed the Q2(a) pricing equation, baseline variance/covariance rearrangement, log wealth-return approximation, definition of A_t, covariance substitution, stacked equations, inverse-covariance allocation, myopic/hedging decomposition and student-written interpretations/sign cases. Used headings, display breaks, consistent vector/log notation and local equation reference Q2b.1. Preserved the student's scalar-first covariance-vector shorthand rather than silently imposing a new mathematical convention.
+- **Clarification requested:** The final handwritten second sign case omitted its inequality. Asked whether the intended condition was Sigma inverse Cov_t(vw,xr)<0; student replied verbatim “Yes, use < 0 in the second case.” Implemented that explicit decision.
+- **Errors/ambiguities flagged:** Later handwritten regrouping inserts an additional Sigma inverse within the myopic-demand bracket after the earlier algebra has already premultiplied by Sigma inverse. Preserved that literal factor in all repeated handwritten expressions, added a source comment and flagged it in commentary; did not silently correct the mathematics. The student's wording that a myopic investor maximizes demand was retained rather than replaced with new economic reasoning. No full correctness review performed.
+- **Substantive suggestions/decisions:** Diagnostic flag about the extra matrix factor; clarified the missing inequality and implemented the student's choice. No replacement derivation or economic interpretation generated.
+- **Files directly modified:** `pset3_solution.tex`, `pset3_solution.pdf`, appended this entry to `AI_INTERACTIONS.md`. Earlier question sections and original handwritten input unchanged.
+- **Validation:** pdflatex compiled successfully with no overfull-box or undefined-reference warnings. Rendered all three new pages with PyMuPDF and inspected for layout/legibility. Tried removing a page break, observed that it split the short interpretation, then restored the previously visually verified layout. Final output has twenty-two pages.
+- **Assistance category:** OCR/translation and LaTeX formatting, with limited diagnostic flag and student-confirmed inequality.
+- **Grouping:** Student clarification and build/layout iterations belong to this request; no prior entries rewritten.
+- **After commit:** The commit containing this entry and revised source/PDF records the after-interaction state; locate with `git log`.
