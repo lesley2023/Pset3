@@ -710,4 +710,262 @@ This result has an important implication for SDF theory. For traded excess retur
 However, the existence of market-neutral strategies with nonzero alpha implies that the market-only linear SDF is insufficient. Since the maximum Sharpe ratio portfolio may include both the market and additional hedging strategies, the corresponding linear SDF can be expressed as \(M=a-b_mxR_m-\boldsymbol b_F'\boldsymbol F\), where \(\boldsymbol F\) denotes additional traded return factors.
 
 Therefore, reduced-form multifactor models are motivated by the need to capture investment opportunities and priced return variation not explained by the market factor alone. Including additional factors can improve the model's ability to price the cross-section of asset returns, although the portfolio-based motivation does not, by itself, provide a structural economic explanation for the factor risk premia.
+\clearpage
+\section*{Question 2(a)}
+\subsection*{Consumption choice and the envelope condition}
+With $\gamma\ne1$ and $\psi=1$, the investor solves
+\[
+\log V_t=\max_{C_t,\wt}\left\{
+(1-\delta)\log C_t+\frac{\delta}{1-\gamma}
+\log\Et[V_{t+1}^{1-\gamma}]\right\},
+\]
+subject to
+\[
+W_{t+1}=R_{w,t+1}(W_t-C_t),\qquad
+R_{w,t+1}=R_{o,t+1}+\wt'\xr.
+\]
+The budget constraint implies
+\[
+\frac{\partial W_{t+1}}{\partial C_t}=-R_{w,t+1}.
+\]
+The first-order condition with respect to $C_t$ is
+\begin{align*}
+0&=\frac{1-\delta}{C_t}
++\frac{\delta}{1-\gamma}\frac1{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[(1-\gamma)V_{t+1}^{-\gamma}
+\partial_W V_{t+1}(-R_{w,t+1})\right],\\
+\frac{1-\delta}{C_t}
+&=\frac{\delta}{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}R_{w,t+1}\right].
+\tag{Q2a.1}\label{eq:q2a-consumption}
+\end{align*}
+For the envelope condition, the derivative of the left side is
+\[
+\partial_W\log V(W_t)=\frac{\partial_W V(W_t)}{V(W_t)}.
+\]
+Let $A(W_t)=\Et[V_{t+1}^{1-\gamma}]$. On the right side, the derivative is
+\[
+\frac{\delta}{1-\gamma}\frac1{\Et[V_{t+1}^{1-\gamma}]}
+\frac{\partial A(W_t)}{\partial W_t},
+\]
+where
+\[
+\frac{\partial A(W_t)}{\partial W_t}
+=\Et\left[(1-\gamma)V_{t+1}^{-\gamma}\partial_W V_{t+1}
+\frac{\partial W_{t+1}}{\partial W_t}\right].
+\]
+The budget constraint gives $\partial W_{t+1}/\partial W_t=R_{w,t+1}$.
+Therefore,
+\begin{align*}
+\frac{\partial_W V(W_t)}{V(W_t)}
+&=\frac{\delta}{1-\gamma}\frac1{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[(1-\gamma)V_{t+1}^{-\gamma}
+\partial_W V_{t+1}R_{w,t+1}\right]\\
+&=\frac{\delta}{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}R_{w,t+1}\right].
+\tag{Q2a.2}\label{eq:q2a-envelope}
+\end{align*}
+Combining \eqref{eq:q2a-consumption} and \eqref{eq:q2a-envelope},
+\[
+\frac{1-\delta}{C_t}=\frac{\partial_W V(W_t)}{V(W_t)},
+\qquad
+\partial_W V(W_t)=(1-\delta)\frac{V(W_t)}{C_t}.
+\]
+\clearpage
+\subsection*{Homogeneity and optimal consumption}
+Following the hint, conjecture $V_t=A_tW_t$, where $A_t$ is independent of
+wealth holding investment opportunities fixed. Hence
+$\partial_W V_t=V_t/W_t$.
+
+The conjecture is justified by the model's scaling property. Holding investment
+opportunities fixed, multiplying initial wealth and consumption at every date
+by $\lambda>0$, while leaving portfolio weights unchanged, preserves
+feasibility. Since the Epstein--Zin aggregator is homogeneous of degree one,
+value scales by the same factor. Thus,
+\[
+V(\lambda W)=\lambda V(W),
+\]
+implying that $V(W)/W$ is independent of wealth and
+$\partial_W V(W)=V(W)/W$. Therefore,
+\begin{align*}
+\frac{V_t}{W_t}&=(1-\delta)\frac{V_t}{C_t},\\
+\frac1{W_t}&=\frac{1-\delta}{C_t},\\
+C_t&=(1-\delta)W_t.
+\end{align*}
+The budget constraint becomes
+\[
+W_{t+1}=R_{w,t+1}(W_t-C_t)=\delta W_tR_{w,t+1}.
+\]
+Taking logs,
+\[
+w_{t+1}-w_t=\log\delta+r_{w,t+1}.
+\]
+\subsection*{The value-to-wealth recursion}
+Define
+\[
+v_t=\log V_t,\qquad w_t=\log W_t,\qquad
+vw_t=v_t-w_t,\qquad cw_t=\log C_t-\log W_t.
+\]
+The objective implies
+\[
+v_t=(1-\delta)c_t+\frac{\delta}{1-\gamma}\log\Et[V_{t+1}^{1-\gamma}].
+\]
+Subtracting $w_t$ from both sides and using
+$-w_t=-(1-\delta)w_t-\delta w_t$,
+\begin{align*}
+vw_t
+&=(1-\delta)(c_t-w_t)
++\frac{\delta}{1-\gamma}\log\Et[V_{t+1}^{1-\gamma}]-\delta w_t.
+\end{align*}
+Since
+\[
+-\delta w_t=\frac{\delta}{1-\gamma}\log e^{-(1-\gamma)w_t},
+\]
+we have
+\begin{align*}
+\log\Et[V_{t+1}^{1-\gamma}]-(1-\gamma)w_t
+&=\log\Et[V_{t+1}^{1-\gamma}e^{-(1-\gamma)w_t}],\\
+vw_t&=(1-\delta)cw_t
++\frac{\delta}{1-\gamma}\log\Et\left[e^{(1-\gamma)(v_{t+1}-w_t)}\right].
+\tag{Q2a.3}\label{eq:q2a-vw}
+\end{align*}
+\clearpage
+We know $v_{t+1}=vw_{t+1}+w_{t+1}$, and optimal consumption gives
+\[
+W_{t+1}=\delta W_tR_{w,t+1},\qquad
+v_{t+1}-w_t=vw_{t+1}+\log\delta+r_{w,t+1}.
+\]
+Substituting into \eqref{eq:q2a-vw} and using $cw_t=\log(1-\delta)$,
+\begin{align*}
+vw_t&=(1-\delta)cw_t
++\frac{\delta}{1-\gamma}\log\Et\left[
+ e^{(1-\gamma)(vw_{t+1}+\log\delta+r_{w,t+1})}\right]\\
+&=(1-\delta)\log(1-\delta)
++\frac{\delta}{1-\gamma}\log\Et\left[
+ e^{(1-\gamma)(vw_{t+1}+\log\delta+r_{w,t+1})}\right].
+\end{align*}
+Since $\log\delta$ is constant,
+\begin{align*}
+&\log\Et\left[e^{(1-\gamma)(vw_{t+1}+\log\delta+r_{w,t+1})}\right]\\
+&\qquad=(1-\gamma)\log\delta
++\log\Et\left[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}\right].
+\end{align*}
+Consequently,
+\begin{align*}
+vw_t
+&=(1-\delta)\log(1-\delta)+\delta\log\delta\\
+&\quad+\frac{\delta}{1-\gamma}
+\log\Et\left[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}\right].
+\tag{Q2a.4}\label{eq:q2a-recursion}
+\end{align*}
+Define
+\[
+\delta_0=\delta\log\delta+(1-\delta)\log(1-\delta).
+\]
+Then \eqref{eq:q2a-recursion} becomes
+\[
+vw_t=\delta_0+\frac{\delta}{1-\gamma}
+\log\Et\left[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}\right].
+\]
+Let $A=\Et[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}]$. Thus,
+\begin{align*}
+vw_t-\delta_0&=\frac{\delta}{1-\gamma}\log A,\\
+\frac{1-\gamma}{\delta}(vw_t-\delta_0)&=\log A,\\
+A&=e^{\frac{1-\gamma}{\delta}(vw_t-\delta_0)}.
+\end{align*}
+It follows that
+\begin{align*}
+1&=\frac{\Et[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}]}
+{e^{\frac{1-\gamma}{\delta}(vw_t-\delta_0)}}\\
+&=e^{-\frac{1-\gamma}{\delta}(vw_t-\delta_0)}
+\Et[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}].
+\end{align*}
+\clearpage
+\subsection*{The stochastic discount factor}
+Define $a_t=(\gamma-1)(vw_t-\delta_0)/\delta$. The preceding identity gives
+\begin{align*}
+1&=\Et\left[e^{a_t+(1-\gamma)(vw_{t+1}+r_{w,t+1})}\right]\\
+&=\Et\left[e^{a_t+(1-\gamma)vw_{t+1}-\gamma r_{w,t+1}}
+ e^{r_{w,t+1}}\right].
+\end{align*}
+Let
+\[
+\boxed{m_{t+1}=a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1},
+\qquad M_{t+1}=e^{m_{t+1}}.}
+\]
+% Literal transcription: the handwritten text states the following implication;
+% no missing portfolio first-order condition is supplied in this OCR pass.
+The notes state that $\Et[M_{t+1}R_{w,t+1}]=1$ implies
+$\Et[M_{t+1}\xr]=0$. Thus the pricing conditions are
+\[
+\Et[M_{t+1}R_{w,t+1}]=1,\qquad
+\Et[M_{t+1}\xr]=0.
+\]
+\subsection*{Conditional lognormal pricing}
+By assumption, $(r_w,vw,r_j)$ are jointly normal conditional on
+$\mathcal F_t$. Given
+\[
+m_{t+1}+r_{j,t+1}
+=a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1}+r_{j,t+1},
+\]
+this sum is also conditionally normal. For a conditionally normal variable
+$z$, the lognormal moment formula gives
+\[
+\Et[e^z]=\exp\left(\Et[z]+\tfrac12\Vt[z]\right).
+\]
+Since $\Et[e^{m_{t+1}+r_{j,t+1}}]=1$,
+\[
+\exp\left(\Et[m_{t+1}+r_{j,t+1}]
++\tfrac12\Vt[m_{t+1}+r_{j,t+1}]\right)=1.
+\]
+Taking logs and expanding the mean and variance,
+\begin{align*}
+0&=\Et[m_{t+1}]+\Et[r_{j,t+1}]
++\tfrac12\Vt[m_{t+1}]+\tfrac12\Vt[r_{j,t+1}]\\
+&\quad+\Ct(m_{t+1},r_{j,t+1}).
+\end{align*}
+Similarly, for baseline asset $o$, $\Et[e^{m_{t+1}}R_{o,t+1}]=1$, so
+\begin{align*}
+0&=\Et[m_{t+1}]+\Et[r_{o,t+1}]
++\tfrac12\Vt[m_{t+1}]+\tfrac12\Vt[r_{o,t+1}]\\
+&\quad+\Ct(m_{t+1},r_{o,t+1}).
+\end{align*}
+\clearpage
+Subtracting the baseline equation,
+\begin{align*}
+0&=\Et[r_{j,t+1}]-\Et[r_{o,t+1}]
++\tfrac12\bigl(\Vt[r_{j,t+1}]-\Vt[r_{o,t+1}]\bigr)\\
+&\quad+\Ct(m_{t+1},r_{j,t+1})-\Ct(m_{t+1},r_{o,t+1}).
+\end{align*}
+Using
+\begin{align*}
+\Et[r_{j,t+1}]-\Et[r_{o,t+1}]&=\Et[xr_{j,t+1}],\\
+\Ct(m_{t+1},r_{j,t+1})-\Ct(m_{t+1},r_{o,t+1})
+&=\Ct(m_{t+1},xr_{j,t+1}),
+\end{align*}
+we obtain
+\[
+\Et[xr_{j,t+1}]+\tfrac12\bigl(\Vt[r_{j,t+1}]-\Vt[r_{o,t+1}]\bigr)
+=-\Ct(m_{t+1},xr_{j,t+1}).
+\]
+Since $m_{t+1}=a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1}$,
+\begin{align*}
+-\Ct(m_{t+1},xr_{j,t+1})
+&=-\Ct\bigl(a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1},xr_{j,t+1}\bigr)\\
+&=-\Ct(a_t,xr_{j,t+1})
++\Ct(\gamma r_{w,t+1},xr_{j,t+1})\\
+&\quad+\Ct((\gamma-1)vw_{t+1},xr_{j,t+1})\\
+&=\gamma\Ct(r_{w,t+1},xr_{j,t+1})
++(\gamma-1)\Ct(vw_{t+1},xr_{j,t+1}).
+\end{align*}
+Thus,
+\begin{align*}
+\Et[xr_{j,t+1}]
++\tfrac12\bigl(\Vt[r_{j,t+1}]-\Vt[r_{o,t+1}]\bigr)
+&=\gamma\Ct(r_{w,t+1},xr_{j,t+1})\\
+&\quad+(\gamma-1)\Ct(vw_{t+1},xr_{j,t+1}),
+\qquad j=1,\ldots,J,
+\end{align*}
+where $xr_{j,t+1}=r_{j,t+1}-r_{o,t+1}$.
+
 \end{document}
