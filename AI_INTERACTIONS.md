@@ -373,3 +373,19 @@
 - **Assistance category:** Mathematical diagnosis and limited study hint.
 - **Grouping:** Separate traceable follow-up; previous entries unchanged.
 - **After commit:** The commit containing this entry records the after-interaction state; locate with `git log`.
+
+
+## 2026-11-29 — Q2(a): synchronize revised portfolio-optimality argument
+
+- **Student prompt:** “I updated the Q2a, Problem Sets/Pset3/handwritten_notes/Pset3Q2.pdf can you updated the [pset3_solution.tex](pset3_solution.tex) based on what I update for my solution for Q2a?”
+- **Purpose:** Transcribe the student's newly written portfolio-optimality proof into the existing Q2(a) section.
+- **Before commit:** `74bf28a12b19f36729b615f61e632a2b1dc9ccee`, recording the revised handwritten PDF (five pages, final page blank).
+- **Files inspected:** All five pages of `handwritten_notes/Pset3Q2.pdf` visually; new content on pages 3–4 additionally at enlarged resolution; existing Q2(a) in `pset3_solution.tex`; changed compiled output pages 16–19 visually; compilation log and Git status. TP/PDF instructions retained from this session.
+- **Assistance:** Replaced the previous unproved implication from wealth-return pricing to excess-return pricing with the student's new portfolio-return expansion, fixed-consumption wealth derivative, objective/chain-rule calculation, interior portfolio FOC, homogeneity substitutions, cancellation of the known wealth factor, connection to the previously defined SDF, and stacking across assets. Removed the obsolete source comment and text flagging that missing argument. Preserved the remaining consumption, value-recursion, and lognormal-pricing arguments. Standardized derivative notation and time subscripts, consolidated repeated equations, and adjusted page breaks so the SDF definition stays with the preceding recursion and the lognormal calculation stays together. No missing derivation supplied by AI.
+- **Files directly modified:** `pset3_solution.tex`, `pset3_solution.pdf`, appended this entry to `AI_INTERACTIONS.md`. Handwritten input and earlier question sections unchanged by AI.
+- **Errors/omissions/ambiguities:** The previously flagged gap is now addressed by new student-written content, rather than by an AI replacement proof. No unresolved OCR ambiguity required a mathematical decision. This update was transcription, not a full correctness review.
+- **Substantive mathematical/economic/empirical suggestions:** None; all added mathematical steps existed in the revised handwriting. Prior limited hint is documented in its own earlier entry.
+- **Validation:** pdflatex compiled successfully; no overfull-box or undefined-reference warnings observed. Iterated page breaks after rendering to remove a nearly empty continuation page. Final PDF has nineteen pages; visually checked the new portfolio derivation, preceding SDF placement, and complete lognormal calculation. One image-tool request targeted an out-of-range page after the page count decreased; corrected page range was already fully inspected and no artifact issue resulted.
+- **Assistance category:** OCR/translation and LaTeX formatting of student revisions.
+- **Grouping:** Separate traceable update; build/layout iterations belong to this request.
+- **After commit:** The commit containing this entry and synchronized source/PDF records the after-interaction state; locate with `git log`.

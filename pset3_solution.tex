@@ -880,7 +880,6 @@ It follows that
 &=e^{-\frac{1-\gamma}{\delta}(vw_t-\delta_0)}
 \Et[e^{(1-\gamma)(vw_{t+1}+r_{w,t+1})}].
 \end{align*}
-\clearpage
 \subsection*{The stochastic discount factor}
 Define $a_t=(\gamma-1)(vw_t-\delta_0)/\delta$. The preceding identity gives
 \begin{align*}
@@ -893,14 +892,101 @@ Let
 \boxed{m_{t+1}=a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1},
 \qquad M_{t+1}=e^{m_{t+1}}.}
 \]
-% Literal transcription: the handwritten text states the following implication;
-% no missing portfolio first-order condition is supplied in this OCR pass.
-The notes state that $\Et[M_{t+1}R_{w,t+1}]=1$ implies
-$\Et[M_{t+1}\xr]=0$. Thus the pricing conditions are
+\clearpage
+\subsection*{Portfolio optimality}
+Since
+\begin{align*}
+R_{w,t+1}
+&=\left(1-\sum_j\varpi_{j,t}\right)R_{o,t+1}
++\sum_j\varpi_{j,t}R_{j,t+1}\\
+&=R_{o,t+1}+\sum_j\varpi_{j,t}(R_{j,t+1}-R_{o,t+1})\\
+&=R_{o,t+1}+\sum_j\varpi_{j,t}xR_{j,t+1},
+\end{align*}
+the budget constraint is
 \[
-\Et[M_{t+1}R_{w,t+1}]=1,\qquad
-\Et[M_{t+1}\xr]=0.
+W_{t+1}=\left(R_{o,t+1}+\sum_j\varpi_{j,t}xR_{j,t+1}\right)(W_t-C_t).
 \]
+Holding $C_t$ fixed,
+\[
+\frac{\partial W_{t+1}}{\partial\varpi_{j,t}}
+=(W_t-C_t)\frac{\partial(\varpi_{j,t}xR_{j,t+1})}{\partial\varpi_{j,t}}
+=(W_t-C_t)xR_{j,t+1}.
+\]
+Let
+\[
+F=(1-\delta)\log C_t+\frac{\delta}{1-\gamma}\log\Et[V_{t+1}^{1-\gamma}].
+\]
+Then
+\begin{align*}
+\frac{\partial F}{\partial\varpi_{j,t}}
+&=\frac{\delta}{1-\gamma}\frac1{\Et[V_{t+1}^{1-\gamma}]}
+\frac{\partial\Et[V_{t+1}^{1-\gamma}]}{\partial\varpi_{j,t}},\\
+\frac{\partial V_{t+1}^{1-\gamma}}{\partial\varpi_{j,t}}
+&=(1-\gamma)V_{t+1}^{-\gamma}\partial_W V_{t+1}
+\frac{\partial W_{t+1}}{\partial\varpi_{j,t}}.
+\end{align*}
+Therefore,
+\begin{align*}
+\frac{\partial F}{\partial\varpi_{j,t}}
+&=\frac{\delta}{1-\gamma}\frac1{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[(1-\gamma)V_{t+1}^{-\gamma}\partial_W V_{t+1}
+(W_t-C_t)xR_{j,t+1}\right]\\
+&=\frac{\delta(W_t-C_t)}{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}xR_{j,t+1}\right].
+\end{align*}
+At an interior portfolio optimum, the first-order condition gives
+\begin{align*}
+0&=\frac{\delta(W_t-C_t)}{\Et[V_{t+1}^{1-\gamma}]}
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}xR_{j,t+1}\right],\\
+0&=\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}xR_{j,t+1}\right].
+\end{align*}
+\clearpage
+By homogeneity, $\partial_W V_{t+1}=V_{t+1}/W_{t+1}$. Since
+\[
+V_{t+1}=W_{t+1}e^{vw_{t+1}},\qquad
+W_{t+1}=(W_t-C_t)e^{r_{w,t+1}},
+\]
+we obtain
+\begin{align*}
+V_{t+1}^{-\gamma}\partial_W V_{t+1}
+&=V_{t+1}^{1-\gamma}W_{t+1}^{-1}\\
+&=(W_{t+1}e^{vw_{t+1}})^{1-\gamma}W_{t+1}^{-1}\\
+&=W_{t+1}^{-\gamma}e^{(1-\gamma)vw_{t+1}}.
+\end{align*}
+Also,
+\[
+W_{t+1}^{-\gamma}=(W_t-C_t)^{-\gamma}e^{-\gamma r_{w,t+1}}.
+\]
+Thus,
+\begin{align*}
+V_{t+1}^{-\gamma}\partial_W V_{t+1}
+&=(W_t-C_t)^{-\gamma}e^{-\gamma r_{w,t+1}}
+ e^{(1-\gamma)vw_{t+1}}\\
+&=(W_t-C_t)^{-\gamma}
+ e^{-\gamma r_{w,t+1}-(\gamma-1)vw_{t+1}}.
+\end{align*}
+Substituting back into the portfolio condition gives
+\begin{align*}
+0&=\Et\left[(W_t-C_t)^{-\gamma}
+ e^{-\gamma r_{w,t+1}-(\gamma-1)vw_{t+1}}xR_{j,t+1}\right],\\
+0&=\Et\left[e^{-\gamma r_{w,t+1}-(\gamma-1)vw_{t+1}}xR_{j,t+1}\right].
+\end{align*}
+Since we have defined
+\[
+M_{t+1}=e^{a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1}}
+=e^{a_t}e^{-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1}},
+\]
+it follows that
+\[
+\Et[M_{t+1}xR_{j,t+1}]=0.
+\]
+Stacking over $j$ gives $\Et[M_{t+1}\xr]=0$. Thus the pricing conditions are
+\[
+\Et[M_{t+1}R_{w,t+1}]=1,\qquad \Et[M_{t+1}\xr]=0,
+\]
+with $M_{t+1}=e^{m_{t+1}}$ and
+$m_{t+1}=a_t-(\gamma-1)vw_{t+1}-\gamma r_{w,t+1}$.
+\clearpage
 \subsection*{Conditional lognormal pricing}
 By assumption, $(r_w,vw,r_j)$ are jointly normal conditional on
 $\mathcal F_t$. Given
@@ -930,7 +1016,6 @@ Similarly, for baseline asset $o$, $\Et[e^{m_{t+1}}R_{o,t+1}]=1$, so
 +\tfrac12\Vt[m_{t+1}]+\tfrac12\Vt[r_{o,t+1}]\\
 &\quad+\Ct(m_{t+1},r_{o,t+1}).
 \end{align*}
-\clearpage
 Subtracting the baseline equation,
 \begin{align*}
 0&=\Et[r_{j,t+1}]-\Et[r_{o,t+1}]
