@@ -1113,6 +1113,9 @@ xr_{w,t+1}\approx\boldsymbol\varpi_{w,t}'\boldsymbol{xr}_{t+1}+A_t,
 A_t=\tfrac12\boldsymbol\varpi_{w,t}'\operatorname{diag}(\Sigma_{xr,t})
 -\tfrac12\boldsymbol\varpi_{w,t}'\Sigma_{xr,t}\boldsymbol\varpi_{w,t}.
 \]
+Since the portfolio weights and conditional covariance matrix are known at
+time $t$, $A_t$ is also known at time $t$. Consequently,
+$\Ct(A_t,xr_j)=0$.
 Equivalently,
 \[
 xr_{w,t+1}\approx\sum_{k=1}^J\varpi_{w,k,t}xr_{k,t+1}+A_t,
@@ -1158,11 +1161,9 @@ Suppose $\Sigma_{xr,t}$ is invertible. Then
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})\bigr]\\
 &\quad+\left(\frac1\gamma-1\right)\Sigma_{xr,t}^{-1}
 \bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr]\\
-% Literal transcription: the following handwritten regrouping inserts
-% an additional Sigma inverse within the bracket of the myopic term.
 &=\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
-+(1-\gamma)\Sigma_{xr,t}^{-1}\Ct(r_o,\boldsymbol{xr})\bigr]\\
++(1-\gamma)\Ct(r_o,\boldsymbol{xr})\bigr]\\
 &\quad+\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr}).
 \end{align*}
 The notes identify
@@ -1170,14 +1171,14 @@ The notes identify
 \boldsymbol\varpi_{w,t}^{\mathrm{myopic}}
 =\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
-+(1-\gamma)\Sigma_{xr,t}^{-1}\Ct(r_o,\boldsymbol{xr})\bigr].
++(1-\gamma)\Ct(r_o,\boldsymbol{xr})\bigr].
 \]
 Thus the allocation is written as
 \begin{align*}
 \boldsymbol\varpi_{w,t}\approx{}&
 \underbrace{\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
-+(1-\gamma)\Sigma_{xr,t}^{-1}\Ct(r_o,\boldsymbol{xr})\bigr]}
++(1-\gamma)\Ct(r_o,\boldsymbol{xr})\bigr]}
 _{\text{Myopic demand}}\\
 &+\underbrace{\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}
 \Ct(vw,\boldsymbol{xr})}_{\text{Intertemporal hedging demand}}.
@@ -1185,7 +1186,7 @@ _{\text{Myopic demand}}\\
 \clearpage
 \subsection*{Interpretation of the demands}
 \textbf{Myopic demand.} This is the optimal allocation for a myopic investor
-who only cares about maximizing demand for the next period.
+who only cares about maximizing expected utility for the next period.
 
 \textbf{Intertemporal hedging demand.} This concerns what happens to future
 investment opportunities.
