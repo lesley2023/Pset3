@@ -1185,21 +1185,39 @@ _{\text{Myopic demand}}\\
 \end{align*}
 \clearpage
 \subsection*{Interpretation of the demands}
-\textbf{Myopic demand.} This is the optimal allocation for a myopic investor
-who only cares about maximizing expected utility for the next period.
+\textbf{Myopic demand.}
+The first term coincides with the optimal allocation of a
+one-period power-utility investor who maximizes expected utility
+of next-period wealth. It depends on current investment
+opportunities but contains no additional demand to hedge
+changes in future investment opportunities.
 
-\textbf{Intertemporal hedging demand.} This concerns what happens to future
-investment opportunities.
+\textbf{Intertemporal hedging demand.}
+The second term adjusts the myopic allocation because a
+long-term investor also cares about changes in investment
+opportunities, summarized by $vw=\log(V/W)$.
 
-If $\gamma>1$, then $(1-\gamma)/\gamma<0$. The notes give the sign cases
+Define
 \[
-\begin{cases}
-\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr})>0
-&\Longrightarrow\quad \boldsymbol\varpi_{w,t}^{\mathrm{hedging}}<0,\\[4pt]
-\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr})<0
-&\Longrightarrow\quad \boldsymbol\varpi_{w,t}^{\mathrm{hedging}}>0.
-\end{cases}
+\boldsymbol{\beta}_t
+=\Sigma_{xr,t}^{-1}
+\operatorname{Cov}_t(vw,\boldsymbol{xr}).
 \]
+For each asset $j$,
+\[
+\varpi_{w,j,t}^{\mathrm{hedging}}
+=\frac{1-\gamma}{\gamma}\beta_{j,t}.
+\]
+If $\gamma>1$, the coefficient $(1-\gamma)/\gamma$ is negative.
+Thus, a negative $\beta_{j,t}$ implies a positive hedging
+adjustment, whereas a positive $\beta_{j,t}$ implies a negative
+adjustment.
+
+Intuitively, the investor increases exposure to assets that
+provide protection when investment opportunities deteriorate
+and reduces exposure to assets that reinforce this risk.
+These adjustments are relative to myopic demand; they do not
+necessarily determine the sign of the total position.
 
 \clearpage
 \section*{Question 2(c)}
