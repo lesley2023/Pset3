@@ -520,3 +520,19 @@
 - **Assistance category:** Mathematical notation explanation.
 - **Grouping:** Separate traceable follow-up; previous entries unchanged.
 - **After commit:** The commit containing this entry records the after-interaction state; locate with `git log`.
+
+
+## 2026-11-29 — Q2(b): synchronize covariance column notation
+
+- **Student prompt:** “i updated this math part for Q2b, can you help me to update them accordingly Problem Sets/Pset3/handwritten_notes/Pset3Q2.pdf”.
+- **Purpose:** Synchronize revised covariance notation in the Q2(b) mathematical section with the current solution.
+- **Before commit:** `ef3c04cd601b24338581a0787e43a0db7ca048b5`, recording the revised handwritten input.
+- **Files inspected:** `handwritten_notes/Pset3Q2.pdf` pages 5–6 visually (page 6 blank); complete existing Q2(b) in `pset3_solution.tex`; compiled output pages 21–22 visually; build log/Git status.
+- **Assistance:** Applied the student's revised vector-first column covariance convention throughout Q2(b)'s stacked equations and allocation formulas, replacing scalar-first Cov(vw,vector xr) and Cov(r_o,vector xr). Also synchronized the existing beta-vector definition in the interpretation so it uses the same column convention; retained all existing economic prose and componentwise sign reasoning. A few repeated handwritten occurrences still used the old order; standardized these mechanically to the convention explicitly selected by the student's revised stacked/final formulas, without changing component covariance values or portfolio reasoning. Scalar-scalar covariance expressions and other question sections unchanged.
+- **Files directly modified:** `pset3_solution.tex`, `pset3_solution.pdf`, appended this entry to `AI_INTERACTIONS.md`. Handwritten input unchanged by AI.
+- **Errors/omissions/ambiguities:** Remaining old-order repetitions were treated as notation consistency under the student's already selected convention, not an independent substantive mathematical decision. No new proof or economic revisions made. This was synchronization rather than a new full correctness review.
+- **Substantive mathematical/economic/empirical suggestions:** None; implemented and consistently propagated the student's covariance-orientation revision only.
+- **Validation:** pdflatex compiled successfully to twenty-three pages without overfull-box or undefined-reference warnings. Rendered and visually inspected both affected pages using PyMuPDF; no clipping or overlaps.
+- **Assistance category:** Student-directed mathematical notation formatting/OCR synchronization.
+- **Grouping:** Separate traceable update; build/visual checks belong to this request.
+- **After commit:** The commit containing this entry and revised source/PDF records the after-interaction state; locate with `git log`.

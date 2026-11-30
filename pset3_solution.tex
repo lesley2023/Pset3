@@ -1149,10 +1149,10 @@ Consequently,
 \begin{align*}
 \Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
 &\approx\gamma\Sigma_{xr,t}\boldsymbol\varpi_{w,t}\\
-&\quad+(\gamma-1)\bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr],\\
+&\quad+(\gamma-1)\bigl[\Ct(\boldsymbol{xr},vw)+\Ct(\boldsymbol{xr},r_o)\bigr],\\
 \gamma\Sigma_{xr,t}\boldsymbol\varpi_{w,t}
 &\approx\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})\\
-&\quad-(\gamma-1)\bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr].
+&\quad-(\gamma-1)\bigl[\Ct(\boldsymbol{xr},vw)+\Ct(\boldsymbol{xr},r_o)\bigr].
 \end{align*}
 Suppose $\Sigma_{xr,t}$ is invertible. Then
 \begin{align*}
@@ -1160,28 +1160,28 @@ Suppose $\Sigma_{xr,t}$ is invertible. Then
 &\approx\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})\bigr]\\
 &\quad+\left(\frac1\gamma-1\right)\Sigma_{xr,t}^{-1}
-\bigl[\Ct(vw,\boldsymbol{xr})+\Ct(r_o,\boldsymbol{xr})\bigr]\\
+\bigl[\Ct(\boldsymbol{xr},vw)+\Ct(\boldsymbol{xr},r_o)\bigr]\\
 &=\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
-+(1-\gamma)\Ct(r_o,\boldsymbol{xr})\bigr]\\
-&\quad+\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}\Ct(vw,\boldsymbol{xr}).
++(1-\gamma)\Ct(\boldsymbol{xr},r_o)\bigr]\\
+&\quad+\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}\Ct(\boldsymbol{xr},vw).
 \end{align*}
 The notes identify
 \[
 \boldsymbol\varpi_{w,t}^{\mathrm{myopic}}
 =\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
-+(1-\gamma)\Ct(r_o,\boldsymbol{xr})\bigr].
++(1-\gamma)\Ct(\boldsymbol{xr},r_o)\bigr].
 \]
 Thus the allocation is written as
 \begin{align*}
 \boldsymbol\varpi_{w,t}\approx{}&
 \underbrace{\frac1\gamma\Sigma_{xr,t}^{-1}
 \bigl[\Et[\boldsymbol{xr}]+\tfrac12\operatorname{diag}(\Sigma_{xr,t})
-+(1-\gamma)\Ct(r_o,\boldsymbol{xr})\bigr]}
++(1-\gamma)\Ct(\boldsymbol{xr},r_o)\bigr]}
 _{\text{Myopic demand}}\\
 &+\underbrace{\frac{1-\gamma}{\gamma}\Sigma_{xr,t}^{-1}
-\Ct(vw,\boldsymbol{xr})}_{\text{Intertemporal hedging demand}}.
+\Ct(\boldsymbol{xr},vw)}_{\text{Intertemporal hedging demand}}.
 \end{align*}
 \clearpage
 \subsection*{Interpretation of the demands}
@@ -1201,7 +1201,7 @@ Define
 \[
 \boldsymbol{\beta}_t
 =\Sigma_{xr,t}^{-1}
-\operatorname{Cov}_t(vw,\boldsymbol{xr}).
+\operatorname{Cov}_t(\boldsymbol{xr},vw).
 \]
 For each asset $j$,
 \[
