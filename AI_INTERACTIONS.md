@@ -505,3 +505,18 @@
 - **Assistance category:** Checking mathematics and economic reasoning; notation review.
 - **Grouping:** Separate review; no subsequent requests grouped.
 - **After commit:** The commit containing this entry records the after-interaction state; locate with `git log`.
+
+
+## 2026-11-29 — Q2(b): covariance row/column clarification
+
+- **Student prompt:** “can you explain it more, why?” annotating the review's proposed covariance-vector argument-order revisions.
+- **Purpose:** Explain the dimensional reason for column covariance vectors in the existing allocation formula.
+- **Before commit:** `cdd2852d69a14c840d6a97d6a79ff89198614009` (empty snapshot; working tree clean).
+- **Files inspected:** Git status; current Q2(b) and Q1(b) covariance conventions retained from the immediately preceding source review, not reread.
+- **Assistance:** Explained conventional cross-covariance definition E_t[(X-E_t X)(Y-E_t Y) prime] and its dimensions. For a J-vector xr and scalar vw, vector-first covariance is J-by-1 whereas scalar-first is 1-by-J; reversing covariance arguments transposes rather than changing component values. Used the student's existing Sigma inverse times covariance expression to show the J-by-J times J-by-1 conformability requirement and inability to multiply J-by-J by 1-by-J for J>1. Clarified that the assignment may use scalar-first covariance as declared shorthand for a column, which is acceptable if explicitly defined, but the conventional orientation is consistent with Q1(b). No full proof or economic argument generated.
+- **Errors/omissions/ambiguities:** Not an error in individual scalar covariance values or economic content; a notation/dimension consistency issue. No silent global convention chosen.
+- **Substantive suggestions:** Diagnostic notation explanation only; student chooses and implements convention.
+- **Files directly modified:** Appended this entry to `AI_INTERACTIONS.md` only. Solution source/PDF unchanged.
+- **Assistance category:** Mathematical notation explanation.
+- **Grouping:** Separate traceable follow-up; previous entries unchanged.
+- **After commit:** The commit containing this entry records the after-interaction state; locate with `git log`.
