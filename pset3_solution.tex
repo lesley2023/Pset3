@@ -1230,4 +1230,156 @@ In Equation 2.8, the investor is assumed to be the only investor in the economy,
 Consequently, \(r_w\) becomes the return on the aggregate wealth portfolio, and \(vw\) becomes the representative investor’s log value–wealth ratio.
 
 Thus, although the equations have the same mathematical form, Equation 2.5 describes individual optimal portfolio choice, whereas Equation 2.8 is an equilibrium ICAPM pricing relation. The associated log SDF also retains the same functional form, but its variables now have this representative-investor interpretation.
+\clearpage
+\section*{Question 2(d)}
+\subsection*{The recursive equation}
+Since
+\[
+a_t=\frac{\gamma-1}{\delta}(vw_t-\delta_0),\qquad
+\delta_0=\delta\log\delta+(1-\delta)\log(1-\delta),
+\]
+Equation (2.4) gives
+\begin{align*}
+m_{t+1}&=a_t-\gamma r_{w,t+1}-(\gamma-1)vw_{t+1}\\
+&=\frac{\gamma-1}{\delta}(vw_t-\delta_0)
+-\gamma r_{w,t+1}-(\gamma-1)vw_{t+1},\\
+m_{t+1}+r_{w,t+1}
+&=\frac{\gamma-1}{\delta}(vw_t-\delta_0)
+-(\gamma-1)(r_{w,t+1}+vw_{t+1}).
+\end{align*}
+Using $\Et[e^{m_{t+1}+r_{w,t+1}}]=1$ and the conditional-normal moment formula
+$\log\Et[e^z]=\Et[z]+\tfrac12\Vt[z]$, we obtain
+\[
+0=\Et[m_{t+1}+r_{w,t+1}]+\tfrac12\Vt[m_{t+1}+r_{w,t+1}].
+\]
+Here,
+\begin{align*}
+\Et[m_{t+1}+r_{w,t+1}]
+&=\frac{\gamma-1}{\delta}(vw_t-\delta_0)
+-(\gamma-1)\Et[r_{w,t+1}]\\
+&\quad-(\gamma-1)\Et[vw_{t+1}],\\
+\Vt[m_{t+1}+r_{w,t+1}]
+&=\Vt[-(\gamma-1)(r_{w,t+1}+vw_{t+1})]\\
+&=(\gamma-1)^2\Vt[r_{w,t+1}+vw_{t+1}].
+\end{align*}
+Substituting and multiplying by $\delta/(\gamma-1)$,
+\begin{align*}
+0&=\frac{\gamma-1}{\delta}(vw_t-\delta_0)
+-(\gamma-1)\Et[r_{w,t+1}]-(\gamma-1)\Et[vw_{t+1}]\\
+&\quad+\tfrac12(\gamma-1)^2\Vt[r_{w,t+1}+vw_{t+1}],\\
+0&=(vw_t-\delta_0)-\delta\Et[r_{w,t+1}]-\delta\Et[vw_{t+1}]\\
+&\quad+\tfrac12\delta(\gamma-1)\Vt[r_{w,t+1}+vw_{t+1}].
+\end{align*}
+We claim that
+\[
+\Vt[r_{w,t+1}+vw_{t+1}]=\Vt[v_{t+1}].
+\]
+To see this, define $v_{t+1}=\log V_{t+1}$ and
+$vw_{t+1}=v_{t+1}-\log W_{t+1}$. The budget constraint implies
+\begin{align*}
+W_{t+1}&=R_{w,t+1}(W_t-C_t),\\
+\log W_{t+1}&=r_{w,t+1}+\log(W_t-C_t),\\
+r_{w,t+1}+vw_{t+1}
+&=r_{w,t+1}+v_{t+1}-\log W_{t+1}\\
+&=v_{t+1}-\log(W_t-C_t).
+\end{align*}
+Since $\log(W_t-C_t)$ is known at time $t$, the claimed variance identity follows.
+Therefore,
+\[
+\boxed{vw_t=\delta_0+\delta\Et[r_{w,t+1}]+\delta\Et[vw_{t+1}]
+-\tfrac12\delta(\gamma-1)\Vt[v_{t+1}].}
+\]
+\clearpage
+\subsection*{Forward iteration}
+For simplicity, define
+\[
+q_t=\Et[r_{w,t+1}]-\tfrac12(\gamma-1)\Vt[v_{t+1}].
+\]
+Then
+\begin{align*}
+vw_t&=\delta_0+\delta q_t+\delta\Et[vw_{t+1}],\\
+vw_{t+1}&=\delta_0+\delta q_{t+1}+\delta E_{t+1}[vw_{t+2}].
+\end{align*}
+Substitution gives
+\[
+vw_t=\delta_0(1+\delta)+\delta q_t
++\delta^2\Et[q_{t+1}]+\delta^2\Et[vw_{t+2}].
+\]
+Repeating $H$ times,
+\[
+vw_t=\delta_0\sum_{\ell=0}^{H-1}\delta^\ell
++\Et\left[\sum_{h=1}^H\delta^h q_{t+h-1}\right]
++\delta^H\Et[vw_{t+H}].
+\]
+Using
+\[
+q_{t+h-1}=E_{t+h-1}[r_{w,t+h}]
+-\tfrac12(\gamma-1)\operatorname{Var}_{t+h-1}[v_{t+h}],
+\]
+we have
+\begin{align*}
+\Et\left[\sum_{h=1}^H\delta^h q_{t+h-1}\right]
+&=\Et\left[\sum_{h=1}^H\delta^h
+\left(E_{t+h-1}[r_{w,t+h}]
+-\tfrac12(\gamma-1)\operatorname{Var}_{t+h-1}[v_{t+h}]\right)\right]\\
+&=\Et\left[\sum_{h=1}^H\delta^h E_{t+h-1}[r_{w,t+h}]\right]\\
+&\quad-\tfrac12(\gamma-1)
+\Et\left[\sum_{h=1}^H\delta^h\operatorname{Var}_{t+h-1}[v_{t+h}]\right].
+\end{align*}
+Since $t+h-1\ge t$, iterated expectations give
+\[
+\Et[E_{t+h-1}[r_{w,t+h}]]=\Et[r_{w,t+h}],
+\]
+and hence
+\[
+\Et\left[\sum_{h=1}^H\delta^h E_{t+h-1}[r_{w,t+h}]\right]
+=\Et\left[\sum_{h=1}^H\delta^h r_{w,t+h}\right].
+\]
+Thus,
+\begin{align*}
+vw_t
+&=\delta_0\sum_{\ell=0}^{H-1}\delta^\ell
++\Et\left[\sum_{h=1}^H\delta^h r_{w,t+h}\right]\\
+&\quad-\tfrac12(\gamma-1)
+\Et\left[\sum_{h=1}^H\delta^h\operatorname{Var}_{t+h-1}[v_{t+h}]\right]
++\delta^H\Et[vw_{t+H}].
+\end{align*}
+\clearpage
+\subsection*{The infinite-horizon expression and news}
+As $H\to\infty$,
+\[
+\delta_0\sum_{\ell=0}^{H-1}\delta^\ell
+=\delta_0\frac{1-\delta^H}{1-\delta}
+\longrightarrow\frac{\delta_0}{1-\delta}.
+\]
+Assuming $\Et[vw_{t+H}]$ is bounded,
+$\delta^H\Et[vw_{t+H}]\to0$. The limiting expression is
+\begin{align*}
+vw_t
+&=\frac{\delta_0}{1-\delta}
++\Et\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]\\
+&\quad-\tfrac12(\gamma-1)
+\Et\left[\sum_{h=1}^{\infty}\delta^h\operatorname{Var}_{t+h-1}[v_{t+h}]\right].
+\end{align*}
+Similarly,
+\begin{align*}
+E_{t-1}[vw_t]
+&=\frac{\delta_0}{1-\delta}
++E_{t-1}\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]\\
+&\quad-\tfrac12(\gamma-1)
+E_{t-1}\left[\sum_{h=1}^{\infty}\delta^h\operatorname{Var}_{t+h-1}[v_{t+h}]\right].
+\end{align*}
+Therefore,
+\begin{align*}
+\widetilde{vw}_t&=vw_t-E_{t-1}[vw_t]\\
+&=(E_t-E_{t-1})\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right]\\
+&\quad-\tfrac12(\gamma-1)(E_t-E_{t-1})
+\left[\sum_{h=1}^{\infty}\delta^h\operatorname{Var}_{t+h-1}[v_{t+h}]\right].
+\end{align*}
+\subsection*{Risk factors and investment opportunities}
+In Equation (2.8), the market risk factor appears through
+$\Ct(r_w,xr_j)$. Equation (2.11) captures other risk factors through $vw$.
+We can use $vw=f(S_1,\ldots,S_K)$, where $S_t$ is a vector of $K$ state
+variables affecting investment opportunities.
+
 \end{document}
