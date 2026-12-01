@@ -1346,6 +1346,12 @@ vw_t
 \end{align*}
 \clearpage
 \subsection*{The infinite-horizon expression and news}
+Assume that the discounted terminal term satisfies
+$\delta^H E_t[vw_{t+H}]\to0$ as $H\to\infty$.
+Also assume that the discounted return and conditional-variance
+sums are sufficiently integrable and convergent to interchange
+limits and conditional expectations.
+
 As $H\to\infty$,
 \[
 \delta_0\sum_{\ell=0}^{H-1}\delta^\ell
@@ -1377,9 +1383,45 @@ Therefore,
 \left[\sum_{h=1}^{\infty}\delta^h\operatorname{Var}_{t+h-1}[v_{t+h}]\right].
 \end{align*}
 \subsection*{Risk factors and investment opportunities}
-In Equation (2.8), the market risk factor appears through
-$\Ct(r_w,xr_j)$. Equation (2.11) captures other risk factors through $vw$.
-We can use $vw=f(S_1,\ldots,S_K)$, where $S_t$ is a vector of $K$ state
-variables affecting investment opportunities.
+Define
+\[
+N_{E,t}
+=(E_t-E_{t-1})
+\left[\sum_{h=1}^{\infty}\delta^h r_{w,t+h}\right],
+\]
+and
+\[
+N_{V,t}
+=(E_t-E_{t-1})
+\left[
+\sum_{h=1}^{\infty}\delta^h
+\operatorname{Var}_{t+h-1}(v_{t+h})
+\right].
+\]
+Equation 2.11 therefore becomes
+\[
+\widetilde{vw}_t
+=N_{E,t}-\frac{\gamma-1}{2}N_{V,t}.
+\]
 
+Here, $N_{E,t}$ measures the revision, due to new information
+at time $t$, in expected discounted future wealth returns.
+Similarly, $N_{V,t}$ measures the revision in expected
+discounted future conditional variances of log continuation
+value.
+
+These news terms capture changes in investment opportunities:
+they change the future consumption possibilities supported
+by a given amount of current wealth. Holding other components
+fixed, lower expected future returns reduce $vw_t$.
+For $\gamma>1$, higher expected future risk also reduces
+$vw_t$. Thus, investment opportunities can deteriorate even
+without a decline in current wealth.
+
+Combining Equations 2.8 and 2.11, the ICAPM prices exposure
+both to aggregate wealth returns and to changes in future
+investment opportunities. The market term captures
+contemporaneous wealth-return risk, while the $vw$ term
+captures exposure to expected-return news and variance news.
+These sources of exposure need not be independent.
 \end{document}
