@@ -552,3 +552,19 @@
 - **Assistance category:** Checking mathematics and economic reasoning.
 - **Grouping:** Separate review; no subsequent requests grouped.
 - **After commit:** The commit containing this entry records the after-interaction state; locate with `git log`.
+
+
+## 2026-12-01 — Q2(d): transcription prepared; time-index clarification pending
+
+- **Student prompt:** “I updated the Q2d, Problem Sets/Pset3/handwritten_notes/Pset3Q2.pdf can you updated the [pset3_solution.tex](pset3_solution.tex) based on what I update for my solution for Q2d?”
+- **Purpose:** Transcribe the student's handwritten Q2(d) into the existing solution.
+- **Before commit:** `66aab4ed5d690122c1b9dd9087134adc757114df`, recording updated handwritten input before substantive transcription.
+- **Files inspected:** `handwritten_notes/Pset3Q2.pdf` complete Q2(d) pages 6–7 visually at overview and enlarged resolutions; current solution section headings and end; retained TP/PDF skill and policy instructions from session context.
+- **Assistance completed:** Prepared a temporary LaTeX transcription of the recursive equation, conditional-variance identity, q_t definition, finite/infinite forward iteration, news expression, and short state-variable/risk-factor interpretation. Temporary draft is /private/tmp/q2d-transcription.tex; it has not been inserted into the solution or compiled. Existing question sections remain unchanged.
+- **Ambiguity requiring student decision:** Several forward-iteration left-hand sides are handwritten vw_t+1, whereas the starting recursion, expectations conditional at t, and final innovation use vw_t. Asked whether these left-hand sides should be vw_t or preserved as written. The asynchronous question remains pending; no answer or approval inferred from elapsed time. Draft uses an internal placeholder for these expressions and is not a deliverable.
+- **Substantive suggestions/decisions:** Diagnosed the possible index mismatch and proposed the two explicit transcription choices. No correction implemented without student input; no new mathematical or economic argument generated.
+- **Files directly modified:** Appended this entry to `AI_INTERACTIONS.md` only within the repository; temporary draft outside repository prepared. Handwritten input and solution source/PDF unchanged by AI.
+- **Assistance category:** OCR/translation preparation with mathematical-notation clarification.
+- **Validation/status:** Not compiled or delivered; source insertion and PDF verification await the student's required index clarification under SKILL.md step 3.
+- **Grouping:** No prior entries changed or grouped. Follow-up completion will be documented with a new append-only entry.
+- **After commit:** The commit containing this entry records the current after-interaction state, with transcription task pending; locate with `git log`.
