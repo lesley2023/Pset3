@@ -1424,4 +1424,57 @@ investment opportunities. The market term captures
 contemporaneous wealth-return risk, while the $vw$ term
 captures exposure to expected-return news and variance news.
 These sources of exposure need not be independent.
+\clearpage
+\section*{Question 3(a)}
+The representative investor's problem is
+\[
+V(W_t)=\max_{C_t,\wt}\left\{
+\frac{C_t^{1-\gamma}}{1-\gamma}+\delta\Et[V(W_{t+1})]\right\},
+\]
+subject to
+\[
+W_{t+1}=R_{w,t+1}(W_t-C_t),\qquad
+R_{w,t+1}=R_{o,t+1}+\wt'\xr.
+\]
+Substituting the two constraints yields
+\[
+V(W_t)=\max_{C_t,\wt}\left\{
+\frac{C_t^{1-\gamma}}{1-\gamma}
++\delta\Et\left[V\left((R_{o,t+1}+\wt'\xr)(W_t-C_t)\right)\right]\right\}.
+\]
+The first-order condition with respect to $C_t$ is
+\begin{align*}
+0&=C_t^{-\gamma}-\delta\Et[\partial_W V(W_{t+1})R_{w,t+1}],\\
+C_t^{-\gamma}&=\delta\Et[\partial_W V(W_{t+1})R_{w,t+1}].
+\end{align*}
+The first-order condition with respect to $\wt$ is
+\[
+0=\delta\Et[\partial_W V(W_{t+1})\xr(W_t-C_t)]
+=\delta(W_t-C_t)\Et[\partial_W V(W_{t+1})\xr].
+\]
+The factor outside the expectation is known and positive: $0<\delta<1$
+and $0<C_t<W_t$, with $W_{t+1}=R_{w,t+1}(W_t-C_t)$. Thus,
+\[
+0=\Et[\partial_W V(W_{t+1})\xr].
+\]
+The envelope condition with respect to $W_t$ is
+\[
+\partial_W V(W_t)=\delta\Et[\partial_W V(W_{t+1})R_{w,t+1}].
+\]
+Combining the envelope condition with the consumption FOC gives
+\[
+\partial_W V(W_t)=C_t^{-\gamma}.
+\]
+Therefore, the two first-order conditions give
+\[
+1=\Et\left[\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}R_{w,t+1}\right],
+\qquad
+0=\Et\left[\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}\xr\right].
+\]
+The notes express the corresponding asset-pricing equation as
+\[
+1=\Et[M_{t+1}R_{j,t+1}],\qquad
+\boxed{M_{t+1}=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}.}
+\]
+
 \end{document}
