@@ -186,15 +186,24 @@ def main():
     if eigenvalues.min() < -1e-12 or eigenvalues[2] <= 0:
         raise ValueError('Invalid PCA eigenvalues')
     v = eigenvectors[:, :3].copy()
+    raw = np.einsum('ti,ik->tk', x, v)
+    market_centered = factors['Mkt-RF'].to_numpy() - factors['Mkt-RF'].mean()
     for k in range(3):
-        if v[np.argmax(np.abs(v[:, k])), k] < 0:
+        market_covariance = float(np.mean((raw[:, k] - raw[:, k].mean()) * market_centered))
+        flip = market_covariance < 0
+        if market_covariance == 0:
+            flip = v[np.argmax(np.abs(v[:, k])), k] < 0
+        if flip:
             v[:, k] *= -1
-    raw = np.einsum('ti,ik->tk', x, v)  # apply loadings to ORIGINAL excess returns, not centered scores
+            raw[:, k] *= -1
     market_vol = factors['Mkt-RF'].std(ddof=0)
     multipliers = market_vol / raw.std(axis=0, ddof=0)
     weights = v * multipliers
     pcs = pd.DataFrame(np.einsum('ti,ik->tk', x, weights), index=months, columns=PCS)
     pc_cov = np.cov(pcs.to_numpy(), rowvar=False, ddof=0)
+    pc_market_covariances = ((pcs - pcs.mean()).mul(market_centered, axis=0)).mean()
+    if (pc_market_covariances < 0).any():
+        raise AssertionError('Sign convention failed: negative covariance with Mkt-RF')
     np.testing.assert_allclose(pcs.std(ddof=0), market_vol, rtol=1e-11, atol=1e-13)
     np.testing.assert_allclose(pc_cov, np.eye(3) * market_vol**2, rtol=1e-10, atol=1e-13)
     np.testing.assert_allclose(np.einsum('ij,jk->ik', covariance, v), v * eigenvalues[:3], rtol=1e-10, atol=1e-13)
@@ -248,10 +257,11 @@ def main():
                  inputs_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
                  input_units='percent per month', internal_and_pc_csv_units='decimal per month',
                  alpha_table_units='percent per month', ddof=0,
-                 eigenvector_sign='largest absolute loading positive; ties use first input column',
+                 eigenvector_sign='positive sample covariance with Mkt-RF; exactly zero covariance uses largest absolute loading positive (first input column breaks loading ties)',
                  weights_normalization='volatility only; weights are not forced to sum to one',
                  market_volatility=float(market_vol), pc_volatilities=pcs.std(ddof=0).to_dict(),
                  normalized_pc_covariance=pc_cov.tolist(),
+                 pc_market_covariances=pc_market_covariances.to_dict(),
                  cumulative_evr_first_three=float(eigen_table.cumulative_explained_variance_ratio.iloc[2]),
                  hac_bandwidths=bandwidths,
                  versions=dict(python=platform.python_version(), numpy=np.__version__, pandas=pd.__version__,
@@ -259,7 +269,7 @@ def main():
     (out / 'audit.json').write_text(json.dumps(audit, indent=2) + '\n')
     summary = [f"Sample: {months[0]} through {months[-1]}, T={len(months)}.",
                f"Common PC/market volatility: {100*market_vol:.8f}% per month.",
-               "Largest absolute eigenvector loading is positive.",
+               "PCs have positive sample covariance with Mkt-RF; exactly zero covariance uses largest-absolute-loading-positive tie break.",
                f"First-three cumulative explained variance: {100*audit['cumulative_evr_first_three']:.8f}%.",
                "", "Numerical comparisons (alpha in percent per month):"]
     for row in comparisons:

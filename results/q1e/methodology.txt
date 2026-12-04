@@ -11,8 +11,14 @@ imputed/dropped: stop if nonfinite values, -99.99/-999 sentinels, duplicates or
 gaps are encountered. Current data pass these checks.
 Covariance uses centered returns and divisor T. PCA portfolios apply the
 estimated eigenvectors to original, not centered, excess returns. No individual
-volatility standardization. Descending eigenvalue order, largest-absolute
-loading positive (first index breaks ties). Scale each portfolio to market
+volatility standardization. Descending eigenvalue order. After constructing
+p_k=v_k'xR from original excess returns, compute its ddof=0 sample covariance
+with Mkt-RF on the common sample. If negative, multiply both v_k and p_k by -1
+before volatility normalization. If EXACTLY zero, make the largest absolute
+entry of v_k positive (first index breaks loading ties), flipping p_k with it.
+Apply the sign to final weights, returns, coefficients and t-statistics; it
+leaves eigenvalues, EVRs, R-squared, absolute t-statistics and HAC unchanged.
+Scale each portfolio to market
 volatility using ddof=0 on the same sample. EVR denominator includes all 25
 eigenvalues. The scaling changes holdings, not just the reported series.
 

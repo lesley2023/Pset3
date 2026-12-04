@@ -14,7 +14,7 @@
   "internal_and_pc_csv_units": "decimal per month",
   "alpha_table_units": "percent per month",
   "ddof": 0,
-  "eigenvector_sign": "largest absolute loading positive; ties use first input column",
+  "eigenvector_sign": "positive sample covariance with Mkt-RF; exactly zero covariance uses largest absolute loading positive (first input column breaks loading ties)",
   "weights_normalization": "volatility only; weights are not forced to sum to one",
   "market_volatility": 0.05297406713427313,
   "pc_volatilities": {
@@ -25,20 +25,25 @@
   "normalized_pc_covariance": [
     [
       0.002806251788746472,
-      -3.6533016844449215e-18,
-      1.0562634631363352e-18
+      3.6533016844449215e-18,
+      -1.0562634631363352e-18
     ],
     [
-      -3.6533016844449215e-18,
+      3.6533016844449215e-18,
       0.002806251788746477,
       2.886879799589001e-18
     ],
     [
-      1.0562634631363352e-18,
+      -1.0562634631363352e-18,
       2.886879799589001e-18,
       0.0028062517887464796
     ]
   ],
+  "pc_market_covariances": {
+    "PC1": 0.0026042321894534258,
+    "PC2": 0.0005715844829986664,
+    "PC3": 0.00027887918879741964
+  },
   "cumulative_evr_first_three": 0.9123115645201444,
   "hac_bandwidths": [
     {

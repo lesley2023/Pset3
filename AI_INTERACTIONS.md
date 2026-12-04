@@ -671,3 +671,21 @@
 - **Assistance category:** Empirical implementation, code debugging, numerical verification, table formatting.
 - **Grouping:** Dependency setup, implementation/debug iterations, output generation and verification belong to this request; no subsequent substantive request grouped.
 - **After commit:** The commit containing this entry and implementation/results records the after-interaction state; locate with git log.
+
+
+## 2026-12-04 — Q1(e): apply revised market-covariance PC sign convention
+
+- **Student prompt:** “TP Please update the existing Q1(e) script to follow the revised PC sign convention in prompt/Q1e_prompt.md. Rerun the script and regenerate all outputs. Keep the remaining methods unchanged.”
+- **Purpose:** Change only PC orientation according to the revised specification and propagate signs through all generated results.
+- **Before commit:** `99ec2c62b23cf0f83ea443de6c5a77b062792c49`, recording the revised Q1(e) prompt. Unrelated untracked prompt/Q2e_prompt was left untouched/uncommitted.
+- **Files inspected:** Revised prompt/Q1e_prompt.md; scripts/q1e_pca_regressions.py; scripts/q1e_methodology.txt and scripts/Q1e_README.txt; old output versions read from Git for before/after comparisons; new generated results/audit; temporary rendered regression table.
+- **Assistance:** Constructed raw PC portfolios from eigenvectors/original excess returns before sign selection, calculated each portfolio's ddof=0 covariance with Mkt-RF on the common sample, and flipped both raw portfolio and eigenvector only if covariance was negative. Implemented the specified EXACT-zero covariance fallback using largest-absolute loading positive with first-index tie handling. Retained positive volatility normalization afterward. Updated convention descriptions, audit metadata and numerical summary; added reported PC-market covariances and a nonnegative-covariance check. Reran the full script to regenerate every named output file.
+- **Method preservation:** Did not alter data parsing/sample, percentage conversion, RF subtraction, covariance PCA/eigenvalue ordering, ddof, volatility scaling, regression models, OLS estimation, score projection, HAC bandwidth selection, autocovariance divisors, prewhitening/finite-sample choices, or table precision. Verified AST equality of read_monthly, nw94_score_hac, regress and make_table functions before/after.
+- **Observed changes:** PC1 unchanged; PC2 and PC3 orientations reversed. All three normalized PC covariances with market are positive. Signed coefficients/t-statistics and PC returns/holdings reflect these flips; standard errors, adjusted R-squared, sample sizes, HAC lags and EVRs unchanged. Eigenvalues/EVR CSV and both aligned input-panel outputs remained byte-identical.
+- **Validation:** Ran successfully with RuntimeWarning treated as errors. Compared new PC series/eigenvectors/final weights to old values times [1,-1,-1], compared coefficients/t-statistics with corresponding signs, and confirmed unchanged SE/R2/lags. Tested actual sign-selection block on synthetic positive/negative/exact-zero covariance examples, including simultaneous raw-portfolio/loading flips. Existing PCA/OLS/HAC internal checks pass. Recompiled generated LaTeX table in a temporary document and visually inspected it on one page.
+- **Files directly modified:** scripts/q1e_pca_regressions.py, scripts/q1e_methodology.txt, scripts/Q1e_README.txt; regenerated results/q1e/* (only sign-dependent and convention-description files differ in Git); appended this entry to AI_INTERACTIONS.md. Inputs, other prompts, requirements, solution source/PDF and Pset2 files unchanged by AI.
+- **Errors/omissions/ambiguities:** No unresolved ambiguity; exactly zero uses strict equality as specified, with no tolerance substituted. No new economic/empirical choices made.
+- **Substantive suggestions/decisions:** Implemented the student's explicit sign choice only. No economic interpretation generated.
+- **Assistance category:** Empirical code modification, rerun, verification and table formatting.
+- **Grouping:** Sign implementation and validation/rerun iterations belong to this request; no unrelated requests grouped.
+- **After commit:** The commit containing this entry and updated implementation/results records the after-interaction state; locate with git log.

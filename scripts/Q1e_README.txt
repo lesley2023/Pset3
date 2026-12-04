@@ -42,3 +42,6 @@ Economic discussion is not generated. The current prompt requests code and
 outputs; model_comparison.csv and numerical_summary.txt supply numerical facts
 for your own later interpretation. No economic answer was inserted into the
 solution. No assumption is made that a particular PC is SMB or HML.
+
+PC signs follow prompt/Q1e_prompt.md: positive sample covariance with Mkt-RF;
+exactly zero covariance uses the largest-absolute-loading-positive tie break.
