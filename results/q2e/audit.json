@@ -4,33 +4,52 @@
   "observations": 1164,
   "input_rows": 1164,
   "excluded_invalid_factor_rows": 0,
-  "normalization_a": 1,
-  "factor_units": "as supplied; no percent conversion or RF subtraction",
+  "normalization": "E[M]=1",
+  "estimated_a": 1.0310090702246828,
+  "se_a": 0.013199309504139677,
+  "sample_mean_sdf": 1.0,
+  "parameter_order": [
+    "a",
+    "bm",
+    "bE",
+    "bV"
+  ],
+  "moment_order": [
+    "rM_M",
+    "rE_M",
+    "rV_M",
+    "M_minus_1"
+  ],
+  "factor_units": "inferred decimals as supplied; no percent conversion or RF subtraction",
+  "units_documentation": "No separate local documentation found; see methodology caveat",
   "sample_mean_factors": {
     "rM": 0.006678350515463917,
     "rE": -0.0017471098870178961,
     "rV": -0.0031843536722351786
   },
   "sample_mean_moments": {
-    "rM": 1.7931437167485347e-17,
-    "rE": 2.050669676068803e-18,
-    "rV": -7.153498870007452e-19
+    "rM_M": -3.433679457603577e-18,
+    "rE_M": -1.6691497363350722e-18,
+    "rV_M": 3.433679457603577e-18,
+    "M_minus_1": -3.128463505816592e-17
   },
-  "max_absolute_mean_moment": 1.7931437167485347e-17,
+  "max_absolute_mean_moment": 3.128463505816592e-17,
   "q_rank": 3,
   "q_condition_number": 16.526407856754428,
   "ddof": 0,
-  "selected_hac_lag": 7,
+  "selected_hac_lag": 10,
   "bandwidth": {
     "pilot": 7,
-    "s0": 0.00432609072490446,
-    "s1": 0.0015939795571841896,
-    "bandwidth": 6.188718931039346,
+    "s0": 0.03999282516661165,
+    "s1": 0.030056031969820922,
+    "bandwidth": 9.953497595548374,
     "projection_weights": [
       1.0,
       1.0,
+      1.0,
       1.0
-    ]
+    ],
+    "denominator": "T"
   },
   "input_sha256": "1aa3cce0f83628b1dd65a0ce9699fc369fe474f660e97ecc6fbd4f1deea4ee34",
   "versions": {

@@ -1,22 +1,25 @@
 Sample: 1928-01 through 2024-12; T=1164.
 Excluded invalid-factor rows: 0.
-Common NW94 lag: 7.
-Maximum absolute sample mean moment: 1.793e-17.
+Common NW94 lag: 10.
+Maximum absolute sample mean moment: 3.128e-17.
+Intercept a=1.0310; joint NW SE=0.0132.
+Sample mean SDF=1.0000.
+Sample mean moments: {'rM_M': -3.433679457603577e-18, 'rE_M': -1.6691497363350722e-18, 'rV_M': 3.433679457603577e-18, 'M_minus_1': -3.128463505816592e-17}
 
 factor       b  factor_volatility  b_times_sigma  se_nw    t_nw
-    rM  4.1823             0.0535         0.2238 1.0692  3.9116
-    rE  4.6624             0.0525         0.2447 1.2804  3.6414
-    rV -3.2318             0.0408        -0.1320 1.3195 -2.4493
+    rM  4.3120             0.0535         0.2307 1.2202  3.5339
+    rE  4.8070             0.0525         0.2523 1.3814  3.4799
+    rV -3.3320             0.0408        -0.1361 1.3434 -2.4803
 
 The excess-return restrictions are homogeneous in (a,b): multiplying both
-by a common nonzero constant preserves them. The specification fixes a=1.
-This fixes the intercept, not the sample mean of M, and does not impose M>0.
+by a common nonzero constant preserves them. E[M]=1 fixes that scale.
+The intercept is estimated jointly; this does not impose M>0.
 
 Holding other factors fixed, a one-sample-standard-deviation increase
 in factor k changes the fitted SDF by -b_k*sigma_k:
-rM: SDF change = -0.2238.
-rE: SDF change = -0.2447.
-rV: SDF change = 0.1320.
+rM: SDF change = -0.2307.
+rE: SDF change = -0.2523.
+rV: SDF change = 0.1361.
 
 These statements describe the specified linear SDF mechanically.
 Further economic interpretation is for the student to write.

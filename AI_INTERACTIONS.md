@@ -738,3 +738,21 @@
 - **Substantive suggestions:** None; existing empirical design preserved.
 - **Type:** Empirical execution and implementation-scope debugging; no new mathematical or economic arguments.
 - **Grouped subsequent requests:** None.
+
+
+## 2026-12-04 — Q2(e): implement revised mean-one joint SDF GMM
+
+- **Item:** Pset3 Q2(e).
+- **User prompt:** “@TP I updated my prompt [Q2e_prompt](Problem Sets/Pset3/prompt/Q2e_prompt) please help me to update relevant prompt and result”.
+- **Purpose:** Implement the newly saved specification and regenerate all Q2(e) outputs.
+- **Before commit:** `1876b07d99a374cde504601e0f717219187de9d2`, recording the user's revised prompt before implementation.
+- **User-specified design:** E[M]=1 instead of a=1; b=solve(Sigma,mu), a=1+b'mu, divisor-T factor covariance; four joint moments and full 4x4 Jacobian; joint parameter covariance; denominator-T HAC with equal-weight moment projection and automatic NW94 selection; intercept estimate/SE and all four mean moments.
+- **Assistance:** Updated the existing script, shared helper and methodology to this specification. Added optional denominator T for both pilot/final autocovariances while preserving existing helper defaults. Retained inherited ceiling pilot/final rounding and documented exact NW94 formula. Recomputed joint intercept/loadings/SEs/t-statistics rather than rescaling old SEs. Regenerated all named results and added full-precision joint parameter and factor covariance files. Kept the user's revised prompt text intact; no changes to the student's written solution.
+- **Files inspected:** `SKILL.md`; `prompt/Q2e_prompt`; `scripts/q2e_linear_sdf_gmm.py`; `scripts/nw94_hac.py`; existing Q2(e) README/results; data CSV headers and full data via estimation; local French monthly factors; local file/documentation searches; authoritative sandwich source search at https://github.com/cran/sandwich/blob/master/R/vcovHAC.R.
+- **Directly modified:** `scripts/q2e_linear_sdf_gmm.py`, `scripts/nw94_hac.py`, `scripts/Q2e_README.txt`, regenerated files under `results/q2e`, and this append-only log. Added `results/q2e/joint_parameters_full_precision.csv` and `results/q2e/factor_covariance_Sigma.csv`.
+- **Observed results:** 1928-01 through 2024-12, T=1164, no exclusions, common L=10; a=1.0310 with SE=0.0132; mean(M)=1.0000; max absolute mean moment 3.128e-17. Factor b=(4.3120,4.8070,-3.3320), SE=(1.2202,1.3814,1.3434), t=(3.5339,3.4799,-2.4803).
+- **Validation:** Runtime-warning-as-error run passed; finite-difference four-moment Jacobian matched D; independently accumulated denominator-T Bartlett matrix matched helper; joint sandwich identity D V D'=S/T and joint diagonal SEs passed; all moments zero within tolerance; second run in a temporary output directory byte-identical; random-input regression comparison confirmed default shared HAC output unchanged from before this interaction.
+- **Limitations/ambiguities:** No separate local dataset documentation found. Supplied decimal scale retained with explicit caveat: local rM/French decimal market SD ratio 1.00054, correlation 0.999988; this supports market units but does not independently establish rE/rV construction. No RF subtraction, log transform or extra rescaling. Authoritative sandwich source corroborates bandwidth formula but uses floor; documented that the verified project convention retained here uses ceiling.
+- **Substantive suggestions:** No new mathematical/economic design supplied; implemented user-specified revised design and explained mechanical scale/one-sigma effects only.
+- **Type:** Empirical implementation, numerical checking, debugging and output formatting.
+- **Grouped subsequent requests:** None.
