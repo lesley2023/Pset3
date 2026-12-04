@@ -1071,6 +1071,36 @@ Thus,
 where $xr_{j,t+1}=r_{j,t+1}-r_{o,t+1}$.
 
 \clearpage
+\section*{Question 1(e)}
+
+The sample contains 1,203 monthly observations from July 1926
+through September 2026. I construct the first three principal
+component portfolios from the covariance matrix of the 25
+portfolio excess returns and normalize each portfolio to have
+the same sample volatility as Mkt-RF.
+
+\input{results/q1e/regression_table.tex}
+
+\subsection*{Discussion}
+The market factor explains PC1 well but explains little of PC2
+and PC3. Adding SMB and HML increases adjusted $R^2$ from
+86.11\%, 4.07\%, and 0.91\% to 98.83\%, 65.82\%, and 40.31\%,
+respectively. PC2 loads strongly on SMB, while PC3 loads
+strongly on HML. Thus, size and value capture important common
+return variation missed by the market, motivating FF3.
+However, all three FF3 alphas remain statistically significant,
+so improved fit does not imply that FF3 fully explains average returns.
+
+This motivation is statistical rather than structural.
+PCA identifies high-variance directions, not necessarily priced
+risks, and factor correlations do not explain why investors
+require compensation for these exposures. Under the Law of One
+Price, a linear pricing SDF can be constructed using the maximum
+Sharpe ratio portfolio; finding a successful factor representation
+therefore does not distinguish risk compensation from mispricing.
+
+\clearpage
+\clearpage
 \section*{Question 2(b)}
 \subsection*{Rewriting the pricing equation}
 From Question 2(a),
