@@ -707,3 +707,18 @@
 - **Assistance category:** Empirical implementation, numerical verification, table formatting.
 - **Grouping:** Clarification and implementation/validation belong to this request; no unrelated substantive tasks grouped.
 - **After commit:** The commit containing this entry and code/results records the after-interaction state; locate with git log.
+
+
+## 2026-12-04 — Q2(e): inspect requested revised prompt
+
+- **Item:** Pset3 Q2(e), SDF/GMM empirical implementation.
+- **User prompt:** “@TP I updated my prompt [Q2e_prompt](Problem Sets/Pset3/prompt/Q2e_prompt) please help me to update relevant prompt and result”.
+- **Purpose:** Update the existing implementation and generated results to the revised specification.
+- **Before commit:** `0c96669d02ef27ceb06b55885fc3a6cf9977f9f3` (empty snapshot).
+- **Assistance:** Read the linked prompt and existing implementation/documentation; checked Git status and the prompt diff against the previous completed implementation. The working tree was clean and the linked prompt matched the already implemented version exactly. No revised specification was available on disk, so no code or result changes were made. Asked the user to save the revision or provide the changed text.
+- **Inspected:** `SKILL.md`; `../Pset1/.agents/skills/tp/SKILL.md`; `prompt/Q2e_prompt`; `scripts/q2e_linear_sdf_gmm.py`; `scripts/Q2e_README.txt`; Git status/history/diff and prompt directory listing.
+- **Directly modified:** `AI_INTERACTIONS.md` (append only).
+- **Errors/omissions/ambiguities:** Claimed prompt update was not present in the linked file relative to the preceding implementation commit. Required revised instructions remain missing.
+- **Substantive suggestions:** None; no mathematical, economic, or empirical design choices changed.
+- **Type:** Implementation scope inspection and debugging. No mathematical/economic checking or new empirical results.
+- **Grouped subsequent requests:** None.
