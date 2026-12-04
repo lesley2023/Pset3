@@ -1,0 +1,63 @@
+Please help me write a Python script for Pset 3 Question 2(e) to estimate an unconditional three-factor linear stochastic discount factor (SDF) using just-identified GMM.
+
+1. Read 'Pset3/data/ICAPMFactors Dataset.csv' to obtain the monthly returns on the market factor (rm), reinvestment risk factor (rE), and volatility factor (rV).
+Use all available monthly observations with valid values for all three factors. 
+Report the first and last sample dates and the number of observations T.
+
+2. Define the factor vector and the SDF:
+f_t = (rm_t, rE_t, rV_t)'
+M_t = a - b'f_t
+b = (bm, bE, bV)'.
+
+Use the normalization a = 1 throughout the estimation:
+M_t = 1 - b'f_t.
+
+Explain that the three excess-return pricing conditions identify the SDF only up to scale, so a normalization is required.
+
+3. Estimate b using the three moment conditions:
+E[f_t M_t] = 0.
+Calculate:
+mu_hat = (1/T) sum_t f_t
+Q_hat = (1/T) sum_t f_t f_t'.
+
+Use the analytical just-identified GMM solution:
+b_hat = Q_hat^{-1} mu_hat.
+
+Q_hat is the uncentered second-moment matrix, not the covariance matrix. Use numpy.linalg.solve rather than explicitly computing a matrix inverse. Check that Q_hat is nonsingular.
+
+Construct:
+M_hat_t = 1 - b_hat'f_t
+g_hat_t = f_t M_hat_t.
+
+Verify that the three sample average moments are approximately zero.
+
+4. Calculate Newey–West (1987, 1994) GMM standard errors.
+Estimate the 3 × 3 long-run covariance matrix S_hat of the centered moment series g_hat_t using Bartlett weights:
+w_l = 1 - l/(L+1).
+
+Reuse the existing Pset 2 Newey–West functions where appropriate. Preserve and explicitly document their data-driven bandwidth-selection and autocovariance conventions. Use a common bandwidth for the three-dimensional moment vector, following the existing equal-weight sum approach, and report the selected L.
+
+Do not replace the data-driven selection with an arbitrary fixed lag.
+
+Since the sample Jacobian is D_hat = -Q_hat, calculate:
+Var_hat(b_hat) = (1/T) Q_hat^{-1} S_hat Q_hat^{-1}.
+
+Calculate each coefficient's standard error and t-statistic:
+t_k = b_hat_k / SE(b_hat_k).
+
+5. Calculate the sample volatility of each factor using ddof=0.
+
+Generate a table reporting, for each factor:
+- Estimated b_k.
+- Factor volatility sigma_k.
+- Standardized coefficient b_k × sigma_k.
+- Newey–West standard error of b_k.
+- Newey–West t-statistic of b_k.
+
+Round displayed results to four decimal places and save full-precision results to CSV.
+
+Explain that, holding the other factors fixed, a one-standard-deviation increase in factor k changes the SDF by -b_k × sigma_k.
+
+7. Save the script under Pset3/scripts and the results under Pset3/results/q2e, following the project's existing naming conventions.
+
+Please keep the code straightforward using pandas and numpy, and reuse the existing Newey–West functions where appropriate. Keep the empirical results and the economic interpretation clearly explained.
