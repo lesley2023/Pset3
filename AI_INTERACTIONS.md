@@ -722,3 +722,19 @@
 - **Substantive suggestions:** None; no mathematical, economic, or empirical design choices changed.
 - **Type:** Implementation scope inspection and debugging. No mathematical/economic checking or new empirical results.
 - **Grouped subsequent requests:** None.
+
+
+## 2026-12-04 — Q2(e): recheck saved prompt and regenerate results
+
+- **Item:** Pset3 Q2(e), three-factor SDF/GMM.
+- **User prompt:** “@TP I updated my prompt [Q2e_prompt](Problem Sets/Pset3/prompt/Q2e_prompt) please help me to update relevant prompt and result”.
+- **Purpose:** Refresh code and results for the saved prompt.
+- **Before commit:** `c858420d619671643ffeea8eaf0293486fb2796c` (empty snapshot).
+- **Assistance:** Re-read the saved prompt, checked Git diff/status and its file modification time, and searched for alternate Q2(e) prompt paths. The modification time changed, but content remained identical to the previously implemented prompt. Reran `python3 -W error::RuntimeWarning scripts/q2e_linear_sdf_gmm.py`; all generated outputs were unchanged according to Git. Reported that the revised text is needed to implement further changes.
+- **Validation:** 1928-01 through 2024-12, T=1164; zero exclusions; common NW94 L=7; maximum absolute sample mean moment 1.793e-17. Runtime-warning-as-error run succeeded.
+- **Inspected:** `SKILL.md`, `prompt/Q2e_prompt`, Git history/status/diff, file metadata and filenames matching Q2e/q2e across problem sets. Executed existing `scripts/q2e_linear_sdf_gmm.py` using its existing data and helper.
+- **Directly modified:** `AI_INTERACTIONS.md` (append only); regenerated existing `results/q2e` files byte-identically. No prompt or code content edits.
+- **Ambiguities:** Intended revised instructions still absent from the linked saved file; cannot infer new empirical choices.
+- **Substantive suggestions:** None; existing empirical design preserved.
+- **Type:** Empirical execution and implementation-scope debugging; no new mathematical or economic arguments.
+- **Grouped subsequent requests:** None.
