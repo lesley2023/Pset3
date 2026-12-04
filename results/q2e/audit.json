@@ -1,0 +1,41 @@
+{
+  "sample_start": "1928-01",
+  "sample_end": "2024-12",
+  "observations": 1164,
+  "input_rows": 1164,
+  "excluded_invalid_factor_rows": 0,
+  "normalization_a": 1,
+  "factor_units": "as supplied; no percent conversion or RF subtraction",
+  "sample_mean_factors": {
+    "rM": 0.006678350515463917,
+    "rE": -0.0017471098870178961,
+    "rV": -0.0031843536722351786
+  },
+  "sample_mean_moments": {
+    "rM": 1.7931437167485347e-17,
+    "rE": 2.050669676068803e-18,
+    "rV": -7.153498870007452e-19
+  },
+  "max_absolute_mean_moment": 1.7931437167485347e-17,
+  "q_rank": 3,
+  "q_condition_number": 16.526407856754428,
+  "ddof": 0,
+  "selected_hac_lag": 7,
+  "bandwidth": {
+    "pilot": 7,
+    "s0": 0.00432609072490446,
+    "s1": 0.0015939795571841896,
+    "bandwidth": 6.188718931039346,
+    "projection_weights": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "input_sha256": "1aa3cce0f83628b1dd65a0ce9699fc369fe474f660e97ecc6fbd4f1deea4ee34",
+  "versions": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  }
+}
