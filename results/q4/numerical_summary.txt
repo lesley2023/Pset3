@@ -1,0 +1,11 @@
+Q4(a-c) numerical run (no economic answer text generated).
+Output directory: /Users/lesleywangmac8t/Library/CloudStorage/OneDrive-TheOhioStateUniversity/Coursework/AU26 BUSFIN 8200 Asset Pricing/Problem Sets/Pset3/results/q4
+Function iteration: 2247 iterations; scaled update 9.975e-12.
+Mean annual log excess return: 3.8018%.
+Annual log excess SD: 14.6275%.
+Mean/SD: 0.2599.
+Assignment annual log rf: 1.5877%.
+State range: [-8.466163, -2.334972]; states outside grid: 0.
+Full-domain off-grid scaled residual: 1.824e-06.
+Simulated-range off-grid scaled residual: 1.824e-06.
+See summary.json and README.txt for numerical accuracy and rounded-calibration limitations.
