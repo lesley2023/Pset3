@@ -1,0 +1,91 @@
+Please help me write a Python script to perform Question 4(a)–(c) of Problem Set 3. Read Question 4 in "Problem Set 3.pdf". Use the equations and calibration provided in the question. Consult the relevant course lecture notes for the function-iteration procedure if available.
+
+1. Define the model and monthly calibration.
+
+Use the parameter values specified in Question 4.
+In particular:
+phi = 0.87 ** (1/12)
+delta = 0.89 ** (1/12)
+These are twelfth roots, not division by 12.
+Define s_bar, s_max, lambda(s), the state-transition equation, and the pricing function f according to Equations (4.1)–(4.5).
+Preserve the specified correlation between consumption and dividend innovations.
+
+2. Solve the price-dividend function for Question 4(a).
+Solve Equation (4.1) numerically by function iteration.
+Start with an initial price-dividend function, repeatedly apply the pricing equation, and stop when the function converges.
+
+Choose and explain:
+- The state grid and its numerical boundaries.
+- The method used to evaluate expectations.
+- The interpolation and extrapolation rules.
+- The convergence criterion and maximum iteration count.
+Choose settings that provide adequate numerical accuracy without unnecessary computational complexity.
+Do not treat s_max as a hard upper bound on the state. It is the cutoff in lambda(s).
+Check that the resulting price-dividend ratios are finite and positive. Report convergence diagnostics.
+Plot PD(s) against S = exp(s). Label the dividend units clearly. If plotting PD(s)/12 for comparison with annual-dividend ratios, explain the conversion.
+
+3. Calculate expected log equity returns for Question 4(b).
+Use the solved price-dividend function to evaluate Equation (4.6).
+Calculate the risk-free rate using Equation (4.8).
+Plot the expected log equity return and the risk-free rate against S = exp(s). Annualize both monthly log-return functions by multiplying by 12, as required by the question.
+Display returns in percent per year and label the axes clearly.
+
+4. Simulate the economy for Question 4(c).
+Simulate 500,000 months of jointly normally distributed consumption and dividend innovations using the covariance matrix in Equation (4.5).
+Choose and report a fixed random seed.
+Start from s_0 = s_bar and calculate:
+s_t
+pd_t = log(PD(s_t))
+Delta_d_t
+re_t
+rf
+using Equations (4.9)–(4.13).
+Evaluate PD along the simulated path using the same interpolation and extrapolation rules used in the numerical solution.
+
+Report the range of simulated states and whether any states fall outside the numerical grid.
+Check that the simulated innovation volatilities and correlation are reasonably close to the specified population values.
+
+5. Aggregate annual returns and calculate the requested statistics.
+Form complete, nonoverlapping years by summing monthly log returns over each 12-month period.
+Calculate annual log excess returns as:
+annual_excess_y = sum of monthly re_t within year y - 12*rf.
+Use all complete years and exclude any remaining months only from the annual calculations.
+
+Report:
+- Mean annual log excess return.
+- Standard deviation of annual log excess returns, using ddof=1.
+- Mean divided by standard deviation.
+
+Report the mean and standard deviation in percent per year. Do not substitute simple-return statistics for the requested log-return statistics.
+
+6. Verify numerical accuracy.
+
+Check that the results are stable when:
+- The state grid is refined.
+- The expectation calculation is made more accurate.
+- The numerical state domain is expanded.
+
+Use the same simulated shocks and state path when comparing alternative price functions, so that numerical differences are separated from simulation variation.
+
+Check the pricing-equation residual at states other than the original grid points.
+
+Distinguish convergence of the function iteration from accuracy of the numerical approximation. Report any material limitations.
+
+Do not adjust parameters or numerical boundary rules merely to match the paper’s published results.
+
+7. Save and explain the outputs.
+
+Follow the existing Pset3 directory conventions.
+
+Save:
+- The Python script under scripts/.
+- Numerical results under results/q4/.
+- Figures in PDF and PNG formats.
+- The price-dividend and expected-return functions.
+- The simulated monthly series and annual returns.
+- Summary tables in CSV and LaTeX formats.
+- A short README documenting the method, dependencies, and reproduction command.
+
+Keep full precision in saved numerical outputs and round displayed statistics appropriately.
+
+Keep the code straightforward using numpy, scipy, and matplotlib. Preserve existing files and unrelated solutions. If an intended output filename already exists, save the new output under a distinct name.
