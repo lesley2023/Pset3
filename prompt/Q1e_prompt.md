@@ -36,7 +36,9 @@ Please help me write a Python script to perform the PCA and factor regressions i
 
    Use demeaned returns to estimate the covariance matrix, but apply the estimated eigenvectors to the original excess returns when constructing p_{k,t}. Do not use mean-zero PCA scores directly in the subsequent regressions.
 
-   Since eigenvector signs are arbitrary, use a reproducible sign convention: make the largest absolute entry of each eigenvector positive. Report the convention.
+   Since eigenvector signs are arbitrary, orient each PC portfolio to have positive sample covariance with Mkt-RF over the common estimation sample. After constructing p_{k,t} = v_k'xR_t, calculate its sample covariance with Mkt-RF. If it is negative, multiply both v_k and p_{k,t} by -1 before volatility normalization. If the covariance is exactly zero, make the largest absolute entry of v_k positive as a tie-breaking rule.
+
+   Apply this sign convention consistently to all saved portfolio weights, PC returns, regression results, and tables. Report the convention. This changes signs only, not explained variance, R-squared, or statistical significance; do not change the HAC estimation procedure.
 4. Normalize each PC to have the same sample volatility as Mkt-RF:
    PC_{k,t} = p_{k,t} × \hat\sigma_{Mkt-RF}/\hat\sigma_{p_k}.
 
