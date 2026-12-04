@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{graphicx}
 \newcommand{\Et}{\mathbb{E}_t}
 \newcommand{\Vt}{\operatorname{Var}_t}
 \newcommand{\Ct}{\operatorname{Cov}_t}
@@ -1616,4 +1617,307 @@ M_{t+1}=\delta\left(\frac{Y_{t+1}}{Y_t}\right)^{-\gamma}.
 \]
 We can substitute this into (3.2) and (3.3). Now, instead of taking returns as given and solving for consumption, we take the endowment process as given and solve for asset prices. Prices must adjust so that the investor’s optimal consumption equals the available endowment and their portfolio holdings equal asset supply. This turns the optimality conditions into equilibrium asset pricing equations for the canonical CCAPM.
 
+\clearpage 
+\subsection*{Question 3(b)}
+
+The canonical CCAPM implies the log SDF
+\[
+m_{t+1}=\log\delta-\gamma\Delta c_{t+1}.
+\]
+Under conditional joint normality, the Euler equation for
+any asset $i$ implies
+\[
+0=\log E_t[e^{m_{t+1}+r_{i,t+1}}]
+=E_t[m]+E_t[r_i]
++\frac12\operatorname{Var}_t[m]
++\frac12\operatorname{Var}_t[r_i]
++\operatorname{Cov}_t[m,r_i].
+\]
+
+For the risk-free asset, $r_{f,t}$ is known at time $t$.
+Therefore,
+\[
+0=\log\delta-\gamma E_t[\Delta c]+r_{f,t}
++\frac{\gamma^2}{2}\operatorname{Var}_t[\Delta c],
+\]
+which yields
+\[
+r_{f,t}
+=-\log\delta+\gamma E_t[\Delta c]
+-\frac{\gamma^2}{2}\operatorname{Var}_t[\Delta c].
+\]
+The first term captures impatience: a lower $\delta$ raises
+the return required to postpone consumption. Higher expected
+consumption growth raises the risk-free rate because
+investors want to borrow against higher future consumption.
+Greater consumption uncertainty increases precautionary
+saving and lowers the equilibrium risk-free rate.
+
+For equity, subtracting the risk-free Euler equation from
+the equity Euler equation gives
+\[
+E_t[r_e]-r_{f,t}
++\frac12\operatorname{Var}_t[r_e]
+=-\operatorname{Cov}_t[m,r_e].
+\]
+Since $xr_{e,t+1}=r_{e,t+1}-r_{f,t}$ and $r_{f,t}$ is
+conditionally known, substituting the log SDF yields
+\[
+E_t[xr_e]+\frac12\operatorname{Var}_t[xr_e]
+=\gamma\operatorname{Cov}_t[\Delta c,xr_e].
+\]
+The variance adjustment is the lognormal Jensen correction:
+\[
+E_t[xr_e]+\frac12\operatorname{Var}_t[xr_e]
+=\log E_t[R_e]-\log R_{f,t}.
+\]
+
+Equity requires a positive premium when its returns covary
+positively with consumption growth: it performs poorly
+when consumption is low and additional resources are most
+valuable. A higher $\gamma$ increases the compensation
+required for a given consumption-risk exposure, while a
+larger positive consumption--return covariance increases
+the risk investors must bear.
+
+The equity premium puzzle follows from
+\[
+\pi_t
+\equiv E_t[xr_e]+\frac12\operatorname{Var}_t[xr_e]
+=\gamma\operatorname{Cov}_t[\Delta c,xr_e].
+\]
+Consumption growth is smooth, and its covariance with
+equity returns is small relative to the observed equity
+premium. Consequently, matching the premium requires
+implausibly high risk aversion.
+
+The model also struggles to generate sufficiently volatile
+equity premia. Define
+\[
+q_t=\operatorname{Cov}_t[\Delta c,xr_e].
+\]
+With constant $\gamma>0$, Equation 3.7 implies
+\[
+E[\pi_t]=\gamma E[q_t],
+\qquad
+\operatorname{SD}(\pi_t)=\gamma\operatorname{SD}(q_t).
+\]
+Therefore, when $E[q_t]>0$,
+\[
+\frac{\operatorname{SD}(\pi_t)}{E[\pi_t]}
+=
+\frac{\operatorname{SD}(q_t)}{E[q_t]}.
+\]
+Increasing $\gamma$ scales the mean and standard deviation
+of the premium proportionally; it cannot independently
+increase premium volatility relative to its mean.
+
+Under the canonical model's usual smooth and approximately
+homoskedastic consumption dynamics, the conditional
+consumption--return covariance varies too little to generate
+the required variation in equity premia. In the absence
+of sufficiently large changes in the conditional return
+variance, this also implies insufficient variation in
+$E_t[xr_e]$. The model therefore struggles to generate
+the discount-rate fluctuations needed to explain large
+movements in price--dividend ratios.
+
+\subsection*{Question 3(c)}
+
+For $\gamma>0$ and a positive consumption loss
+$0<\ell<1$, we have
+\[
+(1-\ell)^{-\gamma}-1>0.
+\]
+Consequently, both disaster adjustments are positive:
+\[
+DR_f=\pi E[(1-\ell)^{-\gamma}-1]>0,
+\]
+\[
+DR_e=\pi E\left[
+\ell\big((1-\ell)^{-\gamma}-1\big)
+\right]>0.
+\]
+
+The term $-DR_f$ lowers the risk-free rate relative to
+the canonical CCAPM, holding the other terms fixed.
+A consumption disaster sharply increases marginal utility,
+making an asset with a safe payoff especially valuable.
+The resulting precautionary demand raises the price of
+the risk-free asset and lowers its equilibrium return.
+
+The term $DR_e$ raises the equity premium. With the
+assumed absence of leverage, equity suffers a proportional
+loss $\ell$ in the disaster. This loss occurs precisely
+when consumption is low and marginal utility is high.
+Investors therefore require additional compensation for
+bearing disaster exposure. The adjustment combines the
+size of the equity loss, $\ell$, with the increase in
+marginal utility, $(1-\ell)^{-\gamma}-1$.
+
+A higher disaster probability or more severe disasters
+increase both adjustments, lowering the risk-free rate
+and raising the equity premium, holding other components
+fixed. Rare disasters can have substantial pricing effects
+because marginal utility increases nonlinearly as consumption
+falls. Thus, disaster risk helps the model explain a high
+equity premium together with a low risk-free rate.
+Since disaster risk is constant in this specification,
+these adjustments do not themselves generate time variation
+in the equity premium.
+
+\clearpage
+\begingroup
+\small
+\subsection*{Question 4(a)}
+
+I use the monthly calibration in the question, with
+$\phi=0.87^{1/12}$, $\delta=0.89^{1/12}$, and
+$\bar s=\log(0.057)$. Write $c$ and $d$ for the zero-mean
+consumption and dividend innovations and define
+\[
+T(s,c)=(1-\phi)\bar s+\phi s+\lambda(s)c.
+\]
+The stock pricing equation is
+\[
+PD(s)=E\left[f(s,c,d)\{1+PD(T(s,c))\}\right],
+\]
+where $f$ and $\lambda$ are given by Equations (4.2)--(4.3).
+Starting from $PD^{(0)}(s)=1$, I repeatedly apply this equation
+until the maximum scaled change
+\[
+\max_i\frac{|PD^{(k+1)}(s_i)-PD^{(k)}(s_i)|}
+{1+|PD^{(k+1)}(s_i)|}<10^{-11}.
+\]
+
+The baseline uses 8,001 nonuniform points on
+$[-1280,s_{\max}+0.25]$, with $\bar s$ and $s_{\max}$
+inserted to give 8,003 points. For $u$ equally spaced from
+one to zero, the grid is $s(u)=s_U-(s_U-s_L)u^3$.
+I interpolate $PD$ linearly in $s$ and use constant endpoint
+continuation outside the grid. The state itself is never clipped;
+$s_{\max}$ is the sensitivity cutoff, not an upper bound on $s$.
+
+To calculate the pricing expectation, let
+$A(s)=-\gamma(1+\lambda(s))$. Joint normality gives
+\[
+E[e^{A(s)c+d}H(c)]
+=e^{\frac12[A(s)^2\sigma_c^2+\sigma_d^2+2A(s)\sigma_{c,d}]}
+E[H(c^*)],
+\quad
+c^*\sim N(A(s)\sigma_c^2+\sigma_{c,d},\sigma_c^2).
+\]
+This reduces the correlated two-dimensional integral to one normal
+integral, evaluated with 160-point Gauss--Hermite quadrature.
+The iteration converges after 2,247 updates, giving
+\[
+PD(\bar s)=333.5952,\qquad PD(s_{\max})=415.6726.
+\]
+These ratios use monthly dividends; dividing by 12 gives
+annual-dividend equivalents of 27.7996 and 34.6394.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{results/q4/run_20261204T215656575100Z/pd_function.pdf}
+\caption{Price over monthly dividends against the surplus consumption ratio.}
+\end{figure}
+
+The price--dividend ratio increases with surplus consumption.
+When consumption is close to habit, a consumption decline is
+particularly costly, so investors require greater compensation
+for risky dividends and assign the claim a lower valuation.
+
+\clearpage
+\subsection*{Question 4(b)}
+
+Given the price function, the realized log equity return is
+\[
+r_{e,t+1}=g+d_{t+1}+\log(1+PD(s_{t+1}))-\log PD(s_t).
+\]
+Thus Equation (4.6) becomes
+\[
+E[r_e\mid s]=g+E[\log(1+PD(T(s,c)))]-\log PD(s).
+\]
+Here $E[d]=0$, regardless of its correlation with $c$.
+I evaluate this expectation with 320-point Gauss--Hermite
+quadrature under the original distribution $c\sim N(0,\sigma_c^2)$,
+rather than the tilted distribution used for pricing.
+The prescribed risk-free rate is
+\[
+r_f=-\log\delta+\gamma g-\frac{\gamma}{2}(1-\phi).
+\]
+Annualizing both log-return functions by multiplying by 12 gives
+\[
+12r_f=1.5877\%,\qquad
+12E[r_e\mid\bar s]=6.2678\%.
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{results/q4/run_20261204T215656575100Z/expected_returns.pdf}
+\caption{Annualized expected log equity return and the prescribed risk-free rate.}
+\end{figure}
+
+Expected log equity returns decline as surplus consumption rises,
+while the prescribed risk-free rate is constant. Consequently,
+conditional expected log excess returns are higher in low-surplus
+states, when consumption is closer to habit.
+
+\clearpage
+\subsection*{Question 4(c)}
+
+I simulate 500,000 months using NumPy's default random-number
+generator with seed 820004. For independent standard normal
+innovations $z_{1,t}$ and $z_{2,t}$, I construct
+\[
+c_t=\sigma_c z_{1,t},\qquad
+d_t=\sigma_d\left(\rho_{c,d}z_{1,t}
++\sqrt{1-\rho_{c,d}^2}\,z_{2,t}\right).
+\]
+Starting at $s_0=\bar s$, I calculate
+\begin{align*}
+s_t&=(1-\phi)\bar s+\phi s_{t-1}+\lambda(s_{t-1})c_t,\\
+pd_t&=\log PD(s_t),\qquad \Delta d_t=g+d_t,\\
+r_{e,t}&=\Delta d_t+\log(1+PD(s_t))-\log PD(s_{t-1}).
+\end{align*}
+Prices along the path use the same interpolation rule as the
+pricing solution. No burn-in is discarded. Simulated states range
+from $-8.4662$ to $-2.3350$; none leaves the numerical grid.
+There are 445 states above $s_{\max}$, where $\lambda(s)=0$.
+
+For each complete year $y$, I form the annual log excess return
+\[
+x_y=\sum_{m=1}^{12}r_{e,12(y-1)+m}-12r_f.
+\]
+There are 41,666 complete years; the remaining eight months are
+excluded only from annual statistics. Using the sample standard
+deviation with denominator $N-1$, the baseline results are
+\[
+\boxed{\bar x=3.8018\%,\qquad
+\operatorname{SD}(x)=14.6275\%,\qquad
+\frac{\bar x}{\operatorname{SD}(x)}=0.2599.}
+\]
+These are statistics of annual log excess returns.
+
+\input{results/q4/run_20261204T215656575100Z/summary_table.tex}
+
+Refining the grid, increasing quadrature accuracy, and expanding
+the numerical domain leave the annual statistics almost unchanged.
+Every specification in the table uses identical simulated shocks
+and states. The largest off-grid pricing residual, scaled by
+$1+|PD|$, is approximately $1.824\times10^{-6}$.
+However, expanding the domain changes the price at the extreme
+left endpoint $s=-1280$ by about 8.5\%, despite price changes below
+0.005\% over the simulated state range. The checks therefore
+support accuracy for the reported statistics, rather than uniform
+accuracy at arbitrarily extreme states.
+
+I retain the assignment's rounded $\bar S=0.057$ and its prescribed
+constant risk-free rate. The rounded calibration and the sensitivity
+cutoff mean that the rate implied directly by the SDF is not exactly
+constant globally. The results should therefore be read as solutions
+to the supplied pricing equations with the explicitly prescribed
+risk-free benchmark, rather than an exact reproduction of every
+published Campbell--Cochrane statistic.
+\endgroup
 \end{document}
