@@ -1100,7 +1100,6 @@ Sharpe ratio portfolio; finding a successful factor representation
 therefore does not distinguish risk compensation from mispricing.
 
 \clearpage
-\clearpage
 \section*{Question 2(b)}
 \subsection*{Rewriting the pricing equation}
 From Question 2(a),
@@ -1454,6 +1453,110 @@ investment opportunities. The market term captures
 contemporaneous wealth-return risk, while the $vw$ term
 captures exposure to expected-return news and variance news.
 These sources of exposure need not be independent.
+
+\clearpage 
+\subsection*{Question 2(e)}
+
+Let $f_t=(r_{M,t},r_{E,t},r_{V,t})'$ denote the vector of
+monthly tradable factor returns. We estimate the linear SDF
+\[
+M_t=a-b'f_t,
+\qquad b=(b_M,b_E,b_V)'.
+\]
+The pricing restrictions $E[M_tf_t]=0$ identify the SDF only
+up to scale. We therefore impose $E[M_t]=1$, giving four
+moment conditions for the four parameters:
+\[
+E\left[
+\begin{pmatrix}
+f_tM_t\\
+M_t-1
+\end{pmatrix}
+\right]=0.
+\]
+The just-identified GMM estimates have the closed-form solution
+\[
+\widehat b=\widehat\Sigma_f^{-1}\widehat\mu_f,
+\qquad
+\widehat a=1+\widehat b'\widehat\mu_f,
+\]
+where $\widehat\mu_f$ is the sample mean and
+$\widehat\Sigma_f$ is the sample covariance matrix calculated
+using divisor $T$.
+
+The sample covers January 1928 through December 2024
+($T=1164$). Table~\ref{tab:q2e-gmm} reports the estimates.
+We obtain $\widehat a=1.0310$, with a Newey--West standard
+error of $0.0132$. Standard errors account jointly for
+estimation of $a$ and $b$. They use the Bartlett kernel,
+Newey--West (1994) automatic bandwidth selection with
+a common lag of 10, and no prewhitening.
+
+\input{results/q2e/gmm_table.tex}
+
+The standardized loadings are
+\[
+\widehat b_M\widehat\sigma_M=0.2307,\qquad
+\widehat b_E\widehat\sigma_E=0.2523,\qquad
+\widehat b_V\widehat\sigma_V=-0.1361.
+\]
+Because the SDF specification contains $-b'f_t$, a
+one-standard-deviation increase in each factor, holding
+the others fixed, changes the fitted SDF by $-0.2307$,
+$-0.2523$, and $+0.1361$, respectively.
+
+To justify this specification, part (c) imposes
+representative-investor market clearing, so the investor's
+wealth portfolio is the aggregate market portfolio.
+The theoretical log SDF is
+\[
+m_{t+1}
+=a_t-\gamma r_{w,t+1}-(\gamma-1)vw_{t+1}.
+\]
+Part (d) decomposes innovations in the value--wealth ratio as
+\[
+\widetilde{vw}_{t+1}
+=N_{E,t+1}-\frac{\gamma-1}{2}N_{V,t+1}.
+\]
+Substituting this decomposition and absorbing time-$t$-known
+terms into the intercept gives
+\[
+m_{t+1}
+=\widetilde a_t-\gamma r_{w,t+1}
+-(\gamma-1)N_{E,t+1}
++\frac{(\gamma-1)^2}{2}N_{V,t+1}.
+\]
+Thus, the ICAPM prices exposure to market returns, news about
+future expected returns, and news about future volatility.
+The factors $r_M$, $r_E$, and $r_V$ proxy for the aggregate
+wealth return and mimic the two news components, motivating
+the empirical three-factor SDF.
+
+Under the factor orientations used in the lecture notes,
+$\gamma>1$ predicts
+\[
+b_M>0,\qquad b_E>0,\qquad b_V<0.
+\]
+Poor market returns and downward revisions to future
+expected returns raise the SDF, as do upward revisions to
+future volatility. These adverse states increase the value
+of additional resources. In particular, $b_V<0$ makes the
+SDF increase when the volatility factor rises because its
+coefficient in the SDF is $-b_V$.
+
+Our estimates satisfy all three sign predictions. The
+Newey--West $t$-statistics are $3.5339$, $3.4799$, and
+$-2.4803$, respectively, so all three coefficients are
+individually significant at the 5\% level using asymptotic
+two-sided tests. The positive reinvestment loading is
+consistent with $\gamma>1$; for $0<\gamma<1$, its predicted
+sign would be negative.
+
+The estimated signs are therefore consistent with the
+underlying ICAPM. However, the coefficient magnitudes do not
+directly identify $\gamma$: the empirical specification
+uses a linear SDF and proxy factors, whereas the theoretical
+expression describes the log SDF.
 \clearpage
 \section*{Question 3(a)}
 The representative investor's problem is
