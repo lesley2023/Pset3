@@ -1,0 +1,12 @@
+Sample: 1926-07 through 2026-09, T=1203.
+Common PC/market volatility: 5.29740671% per month.
+Largest absolute eigenvector loading is positive.
+First-three cumulative explained variance: 91.23115645%.
+
+Numerical comparisons (alpha in percent per month):
+PC1: adjusted R2 Market=0.86108862, FF3=0.98829058; alpha Market=0.03306779 (NW t=0.60023769), FF3=-0.05732055 (NW t=-3.36450989); change in absolute alpha=0.02425276.
+PC2: adjusted R2 Market=0.04068848, FF3=0.65823152; alpha Market=-0.33134549 (NW t=-2.31934665), FF3=-0.26626663 (NW t=-3.58064072); change in absolute alpha=-0.06507886.
+PC3: adjusted R2 Market=0.00905154, FF3=0.40311177; alpha Market=-0.04388483 (NW t=-0.36035056), FF3=-0.25835026 (NW t=-3.44822217); change in absolute alpha=0.21446543.
+
+See the regression table for actual factor exposures and selected lags.
+Economic interpretation is for the student to write; no PC/factor identity is assumed.

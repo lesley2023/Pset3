@@ -1,0 +1,136 @@
+{
+  "sample_start": "1926-07",
+  "sample_end": "2026-09",
+  "observations": 1203,
+  "input_observations": {
+    "portfolios": 1203,
+    "factors": 1203
+  },
+  "inputs_sha256": {
+    "25_Portfolios_5x5.csv": "9b415bb1041a4f619a6ee43aa3aaaf4cf86685f6e2998a8c713150a0b19b776b",
+    "F-F_Research_Data_Factors.csv": "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb"
+  },
+  "input_units": "percent per month",
+  "internal_and_pc_csv_units": "decimal per month",
+  "alpha_table_units": "percent per month",
+  "ddof": 0,
+  "eigenvector_sign": "largest absolute loading positive; ties use first input column",
+  "weights_normalization": "volatility only; weights are not forced to sum to one",
+  "market_volatility": 0.05297406713427313,
+  "pc_volatilities": {
+    "PC1": 0.05297406713427308,
+    "PC2": 0.05297406713427315,
+    "PC3": 0.052974067134273155
+  },
+  "normalized_pc_covariance": [
+    [
+      0.002806251788746472,
+      -3.6533016844449215e-18,
+      1.0562634631363352e-18
+    ],
+    [
+      -3.6533016844449215e-18,
+      0.002806251788746477,
+      2.886879799589001e-18
+    ],
+    [
+      1.0562634631363352e-18,
+      2.886879799589001e-18,
+      0.0028062517887464796
+    ]
+  ],
+  "cumulative_evr_first_three": 0.9123115645201444,
+  "hac_bandwidths": [
+    {
+      "model": "Market",
+      "pc": "PC1",
+      "hac_lag": 4,
+      "pilot": 7,
+      "s0": 0.0005131458420827033,
+      "s1": -8.927954791861401e-05,
+      "bandwidth": 3.7942068527227715,
+      "projection_weights": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "Market",
+      "pc": "PC2",
+      "hac_lag": 10,
+      "pilot": 7,
+      "s0": 0.002674087740911834,
+      "s1": 0.0018598446860633789,
+      "bandwidth": 9.556838391529048,
+      "projection_weights": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "Market",
+      "pc": "PC3",
+      "hac_lag": 16,
+      "pilot": 7,
+      "s0": 0.004191190450864534,
+      "s1": 0.005857555776612369,
+      "bandwidth": 15.218303806536023,
+      "projection_weights": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "FF3",
+      "pc": "PC1",
+      "hac_lag": 13,
+      "pilot": 7,
+      "s0": 6.28110476601457e-05,
+      "s1": 6.56860456621156e-05,
+      "bandwidth": 12.54310176025202,
+      "projection_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "FF3",
+      "pc": "PC2",
+      "hac_lag": 4,
+      "pilot": 7,
+      "s0": 0.0008500258101191663,
+      "s1": 0.00014134586147644614,
+      "bandwidth": 3.6814102300455374,
+      "projection_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "model": "FF3",
+      "pc": "PC3",
+      "hac_lag": 16,
+      "pilot": 7,
+      "s0": 0.0030183667745262432,
+      "s1": 0.004206229739938002,
+      "bandwidth": 15.18894270919086,
+      "projection_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "versions": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "statsmodels": "0.14.6"
+  }
+}

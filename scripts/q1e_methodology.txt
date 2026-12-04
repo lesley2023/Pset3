@@ -1,0 +1,75 @@
+Implementation of prompt/Q1e_prompt.md
+
+Data and PCA
+------------
+Select title "Average Value Weighted Returns -- Monthly" and its header, then
+read only consecutive six-digit YYYYMM rows. FF3 similarly stops before annual
+rows. Inputs contain percentages; divide every input return by 100. Subtract RF
+only from the 25 portfolio returns. Keep the common monthly sample and verify
+both original panels and overlap equal 1926-07..2026-09. No missing data are
+imputed/dropped: stop if nonfinite values, -99.99/-999 sentinels, duplicates or
+gaps are encountered. Current data pass these checks.
+Covariance uses centered returns and divisor T. PCA portfolios apply the
+estimated eigenvectors to original, not centered, excess returns. No individual
+volatility standardization. Descending eigenvalue order, largest-absolute
+loading positive (first index breaks ties). Scale each portfolio to market
+volatility using ddof=0 on the same sample. EVR denominator includes all 25
+eigenvalues. The scaling changes holdings, not just the reported series.
+
+HAC and bandwidth: port of inspected Pset2 implementation
+-------------------------------------------------------
+Sources inspected read-only:
+  ../AssetPricing8200_Pset2/scripts/q3b_gmm_risk_aversion.py
+      newey_west_1994
+  ../AssetPricing8200_Pset2/scripts/q3c_gmm_managed_returns.py
+      moment_hac
+  ../AssetPricing8200_Pset2/scripts/q3e_21_moment_gmm.py
+      demonstrates import chain for vector moments
+  ../AssetPricing8200_Pset2/scripts/q4b_linear_sdf_gmm.py
+      import chain leading to moment_hac
+  ../AssetPricing8200_Pset2/scripts/q4d_time_series_beta.py
+      demonstrates applying moment_hac to OLS scores and sandwich inference
+
+For each regression z_t includes intercept and factor regressors in the stated
+order. OLS uses statsmodels. The HAC input is the vector g_t=z_t*residual_t,
+centered by its column means. Use equal weights on ALL score columns (including
+intercept), u_t=sum_j(centered g_t,j), to select one common lag for the entire
+score covariance matrix. This is the Pset2 unit-weight scalar projection; it is
+not residual-only selection. Projection weights and input units are reported
+because this inherited choice is not invariant to arbitrary regressor rescaling.
+
+Pilot m=min(ceil(4*(T/100)^(2/9)),T-1).
+For u, c_l = sum_{t=l+1}^T u_t*u_{t-l}/(T-l).
+s0=c0+2*sum_{l=1}^m c_l;
+s1=2*sum_{l=1}^m l*c_l.
+b=1.1447*((s1/s0)^2*T)^(1/3).
+Final L=min(ceil(b),T-1).
+Both pilot and final rounding use CEILING, matching Pset2; no floor rounding.
+The pilot's sample-size rule alone does NOT determine L; observed score
+autocovariances determine s0, s1 and the final bandwidth.
+
+For vector scores, Gamma_l=sum g_t*g_{t-l}'/(T-l), using centered scores.
+S=Gamma_0 + sum_{l=1}^L (1-l/(L+1))*(Gamma_l+Gamma_l').
+Q=sum z_t*z_t'/T.
+Var(beta_hat)=Q^{-1} S Q^{-1}/T.
+SE=sqrt(diagonal Var), t=coefficient/SE.
+No prewhitening and no separate finite-sample/degree-of-freedom correction.
+The T-lag divisor is inherited from Pset2. Unlike the usual fixed-T divisor,
+it does not guarantee positive semidefiniteness for every finite sample; the
+script validates positivity and stops rather than clipping eigenvalues or
+silently changing the estimator. All six matrices pass on these inputs.
+No alternative lag fallback if the plug-in is undefined.
+
+This reuse makes the Pset2 implementation reproducible inside Pset3 without
+runtime imports from the sibling repository. It is a documented NW94 variant,
+not a claim to match the defaults of R sandwich (which differ in intercept
+weights, rounding and prewhitening) or statsmodels (no NW94 auto selection).
+
+Primary technical references consulted:
+Newey and West (1994), Automatic Lag Selection in Covariance Matrix Estimation:
+https://users.ssc.wisc.edu/~kdwest/publications/1990/Automatic%20Lag%20Selection%20in%20Covariance%20Matrix%20Estimation.pdf
+sandwich package authors, NeweyWest documentation:
+https://sandwich.r-forge.r-project.org/reference/NeweyWest.html
+
+Economic interpretation is left to the student under the supplied course policy.
+All generated summaries are numeric comparisons, not an authored economic answer.

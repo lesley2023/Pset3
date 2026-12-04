@@ -4,9 +4,8 @@ Please help me write a Python script to perform the PCA and factor regressions i
    "data/25_Portfolios_5x5.csv"
    "data/F-F_Research_Data_Factors.csv"
 
-   These paths are relative to the Pset3 directory.
-
    From 25_Portfolios_5x5.csv, extract only the section titled
+
    "Average Value Weighted Returns -- Monthly".
    Locate the section by its title and read its header and consecutive monthly observations.
    From F-F_Research_Data_Factors.csv, extract only the monthly observations for Mkt-RF, SMB, HML, and RF. Exclude the annual section.
@@ -94,18 +93,5 @@ Please help me write a Python script to perform the PCA and factor regressions i
 
    Save the table in CSV and LaTeX formats.
    Also save the normalized PC return series, final PC portfolio weights, eigenvalues, and explained-variance ratios.
-9. Based on the actual results, briefly explain:
-
-   - How well the market factor explains each PC.
-   - Whether adding SMB and HML improves adjusted R-squared.
-   - Whether the estimated alphas become smaller or statistically insignificant.
-   - How these findings motivate the Fama–French 3-Factor model.
-
-   Distinguish explaining return variation from explaining average returns.
-   Do not assume that PC2 corresponds to SMB or PC3 corresponds to HML; interpret their exposures using the regression results.
-
-   Discuss the conceptual limitations of this motivation:
-   PCA identifies high-variance directions rather than necessarily priced risks; explaining returns with factors does not establish an economic risk mechanism; and common variation alone does not distinguish risk compensation from mispricing.
-   Also mention that the test portfolios are themselves sorted on size and book-to-market.
 
 Please keep the code straightforward and use pandas, numpy, and statsmodels, with scipy if needed. Reuse suitable existing functions where possible. Save the script and outputs within the Pset3 directory, preserve existing files, and provide the command needed to reproduce the results.
