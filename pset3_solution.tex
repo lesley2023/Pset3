@@ -1767,6 +1767,281 @@ these adjustments do not themselves generate time variation
 in the equity premium.
 
 \clearpage
+\subsection*{Question 3(d)}
+
+The Epstein--Zin investor solves
+\[
+V_t=\max_{C_t,\wt}
+\left\{(1-\delta)C_t^{1-1/\psi}
++\delta\left(\Et[V_{t+1}^{1-\gamma}]\right)^{\frac{1-1/\psi}{1-\gamma}}
+\right\}^{\frac{1}{1-1/\psi}},
+\]
+subject to
+\[
+W_{t+1}=R_{w,t+1}(W_t-C_t),\qquad
+R_{w,t+1}=R_{o,t+1}+\wt'\xr,
+\qquad V_t=V(W_t).
+\]
+The consumption first-order condition is
+\[
+(1-\delta)C_t^{-1/\psi}
+=\delta\left(\Et[V_{t+1}^{1-\gamma}]\right)^{\frac{\gamma-1/\psi}{1-\gamma}}
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}R_{w,t+1}\right].
+\]
+
+\subsubsection*{The consumption condition and envelope condition}
+For simplicity, define
+\[
+\rho=1-\frac1\psi,\qquad A_t=\Et[V_{t+1}^{1-\gamma}].
+\]
+The objective is
+\[
+F_t(C_t,\wt;W_t)
+=\left[(1-\delta)C_t^\rho+\delta A_t^{\rho/(1-\gamma)}\right]^{1/\rho}.
+\]
+At the optimum, $F_t=V_t$, so
+\begin{align*}
+\left[(1-\delta)C_t^\rho+\delta A_t^{\rho/(1-\gamma)}\right]^{1/\rho-1}
+&=(V_t^\rho)^{1/\rho-1}\\
+&=V_t^{1-\rho}=V_t^{1/\psi}.
+\end{align*}
+Consumption affects the objective through two channels:
+current utility and the continuation-value channel
+$C_t\longrightarrow W_{t+1}\longrightarrow V_{t+1}\longrightarrow A_t$.
+Holding $W_t$ fixed,
+\[
+\frac{\partial W_{t+1}}{\partial C_t}=-R_{w,t+1}.
+\]
+By the chain rule,
+\[
+V_{t+1}=V\bigl(R_{w,t+1}(W_t-C_t)\bigr),
+\qquad
+\frac{\partial V_{t+1}}{\partial C_t}
+=\frac{\partial V_{t+1}}{\partial W_{t+1}}
+ \frac{\partial W_{t+1}}{\partial C_t}
+=-\partial_W V_{t+1}R_{w,t+1}.
+\]
+Therefore,
+\begin{align*}
+\frac{\partial A_t}{\partial C_t}
+&=\Et\left[(1-\gamma)V_{t+1}^{-\gamma}
+                 \frac{\partial V_{t+1}}{\partial C_t}\right]\\
+&=-(1-\gamma)\Et\left[V_{t+1}^{-\gamma}
+                         \partial_W V_{t+1}R_{w,t+1}\right].
+\end{align*}
+Using the expression for the outer derivative, the consumption
+first-order condition becomes
+\begin{align*}
+0&=\frac{V_t^{1/\psi}}{\rho}
+\left[(1-\delta)\rho C_t^{\rho-1}
++\delta\frac{\rho}{1-\gamma}A_t^{\frac{\rho}{1-\gamma}-1}
+ \frac{\partial A_t}{\partial C_t}\right]\\
+&=V_t^{1/\psi}\left[(1-\delta)C_t^{-1/\psi}
+-\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+ \Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}R_{w,t+1}\right]\right],
+\end{align*}
+where
+\[
+\rho-1=-\frac1\psi,\qquad
+\frac{\rho}{1-\gamma}-1=\frac{\gamma-1/\psi}{1-\gamma}.
+\]
+Dividing by $V_t^{1/\psi}>0$ and rearranging gives
+\[
+(1-\delta)C_t^{-1/\psi}
+=\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+ \Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}R_{w,t+1}\right].
+\]
+The envelope theorem differentiates the objective with respect
+to $W_t$, holding the optimal controls fixed. Since
+\[
+\frac{\partial W_{t+1}}{\partial W_t}=R_{w,t+1},
+\]
+we have
+\[
+\frac{\partial A_t}{\partial W_t}
+=(1-\gamma)\Et\left[V_{t+1}^{-\gamma}
+                         \partial_W V_{t+1}R_{w,t+1}\right].
+\]
+Thus,
+\begin{align*}
+\partial_W V_t
+&=\frac{V_t^{1/\psi}}{\rho}\delta\frac{\rho}{1-\gamma}
+ A_t^{\frac{\rho}{1-\gamma}-1}\frac{\partial A_t}{\partial W_t}\\
+&=V_t^{1/\psi}\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+ \Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}R_{w,t+1}\right].
+\end{align*}
+Combining this with the consumption condition gives
+\[
+\partial_W V_t=V_t^{1/\psi}(1-\delta)C_t^{-1/\psi}
+=(1-\delta)\left(\frac{V_t}{C_t}\right)^{1/\psi}.
+\]
+The same condition holds at $t+1$:
+\[
+\partial_W V_{t+1}
+=(1-\delta)\left(\frac{V_{t+1}}{C_{t+1}}\right)^{1/\psi}.
+\]
+
+\subsubsection*{The wealth-return pricing condition}
+Substituting the next-period envelope condition into the
+consumption condition yields
+\begin{align*}
+(1-\delta)C_t^{-1/\psi}
+&=\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+\Et\left[V_{t+1}^{-\gamma}(1-\delta)
+\left(\frac{V_{t+1}}{C_{t+1}}\right)^{1/\psi}R_{w,t+1}\right]\\
+&=(1-\delta)\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+\Et\left[V_{t+1}^{-(\gamma-1/\psi)}C_{t+1}^{-1/\psi}R_{w,t+1}\right].
+\end{align*}
+Cancel $1-\delta$ and multiply by $C_t^{1/\psi}$. Since
+$A_t$ and $C_t$ are known at time $t$,
+\[
+1=\Et\left[
+\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+V_{t+1}^{-(\gamma-1/\psi)}R_{w,t+1}\right].
+\]
+Also,
+\[
+A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+V_{t+1}^{-(\gamma-1/\psi)}
+=\left(\frac{V_{t+1}}{A_t^{1/(1-\gamma)}}\right)^{-(\gamma-1/\psi)}.
+\]
+Define
+\[
+M_{t+1}=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+V_{t+1}^{-(\gamma-1/\psi)}.
+\]
+Then the condition above becomes
+\[
+\Et[M_{t+1}R_{w,t+1}]=1.
+\]
+
+\subsubsection*{Portfolio optimality and asset pricing}
+For each portfolio weight $\varpi_{j,t}$,
+\[
+\frac{\partial R_{w,t+1}}{\partial\varpi_{j,t}}=xR_{j,t+1}.
+\]
+Holding $C_t$ fixed gives
+\[
+\frac{\partial W_{t+1}}{\partial\varpi_{j,t}}
+=(W_t-C_t)xR_{j,t+1}.
+\]
+Therefore,
+\begin{align*}
+\frac{\partial A_t}{\partial\varpi_{j,t}}
+&=\Et\left[(1-\gamma)V_{t+1}^{-\gamma}\partial_W V_{t+1}
+\frac{\partial W_{t+1}}{\partial\varpi_{j,t}}\right]\\
+&=(1-\gamma)(W_t-C_t)
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}xR_{j,t+1}\right].
+\end{align*}
+The portfolio first-order condition is
+\begin{align*}
+0&=\frac{V_t^{1/\psi}}{\rho}\delta\frac{\rho}{1-\gamma}
+A_t^{\frac{\rho}{1-\gamma}-1}
+\frac{\partial A_t}{\partial\varpi_{j,t}}\\
+&=V_t^{1/\psi}\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+(W_t-C_t)\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}xR_{j,t+1}\right].
+\end{align*}
+Assuming an interior optimum with $W_t-C_t>0$, divide by
+$V_t^{1/\psi}(W_t-C_t)$ to obtain
+\[
+0=\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+\Et\left[V_{t+1}^{-\gamma}\partial_W V_{t+1}xR_{j,t+1}\right].
+\]
+Substituting the envelope condition gives
+\[
+0=(1-\delta)\delta A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+\Et\left[V_{t+1}^{-(\gamma-1/\psi)}C_{t+1}^{-1/\psi}xR_{j,t+1}\right],
+\]
+which implies
+\[
+0=\Et\left[
+\delta\left(\frac{C_{t+1}}{C_t}\right)^{-1/\psi}
+A_t^{\frac{\gamma-1/\psi}{1-\gamma}}
+V_{t+1}^{-(\gamma-1/\psi)}xR_{j,t+1}\right]
+=\Et[M_{t+1}xR_{j,t+1}].
+\]
+Stacking the conditions gives
+\[
+\Et[M_{t+1}\xr]=\mathbf{0}.
+\]
+Since $R_{w,t+1}=R_{o,t+1}+\wt'\xr$,
+\begin{align*}
+1&=\Et[M_{t+1}R_{w,t+1}]\\
+&=\Et[M_{t+1}R_{o,t+1}]+\wt'\Et[M_{t+1}\xr]\\
+&=\Et[M_{t+1}R_{o,t+1}].
+\end{align*}
+For each asset $j$, $R_{j,t+1}=R_{o,t+1}+xR_{j,t+1}$, so
+\[
+\Et[M_{t+1}R_{j,t+1}]
+=\Et[M_{t+1}R_{o,t+1}]+\Et[M_{t+1}xR_{j,t+1}]=1.
+\]
+
+\subsubsection*{The log SDF}
+Define
+\[
+CE_t=\left(\Et[V_{t+1}^{1-\gamma}]\right)^{1/(1-\gamma)},
+\qquad vc_t=\log\left(\frac{V_t}{C_t}\right).
+\]
+Taking logs of the SDF gives
+\[
+m_{t+1}=\log\delta-\frac1\psi\Delta c_{t+1}
+-\left(\gamma-\frac1\psi\right)
+\left(\log V_{t+1}-\log CE_t\right).
+\]
+Since
+\[
+\log V_{t+1}=vc_{t+1}+\log C_{t+1}
+=vc_{t+1}+\log C_t+\Delta c_{t+1},
+\]
+we obtain
+\begin{align*}
+m_{t+1}
+&=\log\delta+\left(\gamma-\frac1\psi\right)
+ \left(\log CE_t-\log C_t\right)\\
+&\quad-\left[\frac1\psi+\left(\gamma-\frac1\psi\right)\right]
+ \Delta c_{t+1}
+-\left(\gamma-\frac1\psi\right)vc_{t+1}.
+\end{align*}
+Collecting the time-$t$ terms into $a_t^{(vc)}$ yields
+\[
+m_{t+1}=a_t^{(vc)}-\gamma\Delta c_{t+1}
+-\left(\gamma-\frac1\psi\right)vc_{t+1}.
+\]
+
+\subsubsection*{Canonical CCAPM special case}
+When $\gamma=1/\psi$, the continuation-value term disappears
+from the original SDF:
+\[
+M_{t+1}=\delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}.
+\]
+Therefore,
+\[
+m_{t+1}=\log\delta-\gamma\Delta c_{t+1},
+\]
+which is the canonical CCAPM. For general continuation-value
+risk, this reduction requires $\gamma=1/\psi$.
+
+\subsubsection*{News representation}
+Using Equation (3.16) at $t+1$,
+\[
+\widetilde{vc}_{t+1}
+=N_{\Delta c,t+1}-\frac{\gamma-1}{2}N_{V,t+1}.
+\]
+Substitute
+\[
+vc_{t+1}=\Et[vc_{t+1}]+\widetilde{vc}_{t+1}
+\]
+into the log SDF and absorb predictable terms into
+$a_t^{\mathrm{LRR}}$. This gives
+\[
+m_{t+1}=a_t^{\mathrm{LRR}}-\gamma\Delta c_{t+1}
+-\left(\gamma-\frac1\psi\right)N_{\Delta c,t+1}
++\frac12\left(\gamma-\frac1\psi\right)(\gamma-1)N_{V,t+1}.
+\]
+
+\clearpage
 \begingroup
 \small
 \subsection*{Question 4(a)}
