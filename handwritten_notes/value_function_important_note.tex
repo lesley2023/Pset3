@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Important Note: Why $V_t=V(W_t)$}\\[4pt]
+{\small State variables versus choice variables}
+\end{center}
+
+\textbf{Wealth is what the investor starts with; consumption is what the investor chooses.}
+The value function answers the question: given starting wealth $W_t$, what is the highest lifetime utility attainable by choosing consumption and a portfolio?
+Thus,
+\[
+V(W_t)=\max_{C_t,\varpi_t}F(C_t,\varpi_t;W_t),
+\]
+where $F$ denotes the objective before maximization, subject to the budget constraint.
+
+Before maximization, the objective depends explicitly on consumption. After maximization, consumption and portfolio weights have been chosen optimally. Their optimal values depend on wealth:
+\[
+C_t^*=C^*(W_t),\qquad \varpi_t^*=\varpi^*(W_t).
+\]
+Substituting these choices into the objective gives
+\[
+V(W_t)=F\bigl(C^*(W_t),\varpi^*(W_t);W_t\bigr).
+\]
+Consumption is therefore \emph{optimized inside} the value function, rather than supplied as a separate argument.
+
+\textbf{A simple example.} Consider
+\[
+V(W)=\max_{0<C<W}\{\log C+\delta\log(W-C)\},\qquad \delta>0.
+\]
+The first-order condition implies
+\[
+\frac1C-\frac{\delta}{W-C}=0
+\quad\Longrightarrow\quad C^*(W)=\frac{W}{1+\delta}.
+\]
+Substituting back,
+\[
+V(W)=(1+\delta)\log W+\delta\log\delta
+-(1+\delta)\log(1+\delta).
+\]
+Although consumption affects the objective, the optimized value is a function of starting wealth.
+
+\textbf{Application to Q3(d).} At time $t+1$, the same reasoning gives
+\[
+V_{t+1}=V(W_{t+1}),\qquad
+W_{t+1}=R_{w,t+1}(W_t-C_t).
+\]
+Current consumption affects continuation value indirectly through future wealth:
+\[
+C_t\ \longrightarrow\ W_{t+1}\ \longrightarrow\ V(W_{t+1}).
+\]
+Holding current wealth and portfolio weights fixed, the chain rule gives
+\[
+\frac{\partial V_{t+1}}{\partial C_t}
+=\frac{\partial V_{t+1}}{\partial W_{t+1}}
+\frac{\partial W_{t+1}}{\partial C_t}
+=-\partial_W V_{t+1}R_{w,t+1}.
+\]
+
+\textbf{Qualification.} Wealth is not always the only state variable. If investment opportunities depend on an additional state $s_t$, the full notation is $V(W_t,s_t)$. Q3(d) suppresses these additional arguments. Consumption remains a choice variable in this problem.
+\end{document}
