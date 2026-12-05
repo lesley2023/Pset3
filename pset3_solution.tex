@@ -2046,6 +2046,166 @@ Under the usual LRR calibration, \(\gamma>1\) and \(\psi>1\). Negative news abou
 Equity that loses value in these states provides low returns when marginal value is high, so investors require additional compensation. Relative to the canonical CCAPM, the model therefore prices long-run growth and volatility risks in addition to current consumption growth. Persistent news can generate a substantial equity premium even when current consumption growth has low volatility.
 \clearpage
 \begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\subsection*{Question 3(e)}
+
+The investor solves
+\[
+V(W_t,H_t)=\max_{C_t,\wt}
+\left\{\frac{(C_t-H_t)^{1-\gamma}}{1-\gamma}
++\delta\Et[V(W_{t+1},H_{t+1})]\right\},
+\]
+subject to
+\[
+W_{t+1}=R_{w,t+1}(W_t-C_t),\qquad
+R_{w,t+1}=R_{o,t+1}+\wt'\xr.
+\]
+Assume $C_t>H_t$. Since habit is external, the investor does
+not internalize any effect of their consumption choice on
+current or future habit.
+
+\subsubsection*{Consumption choice and the envelope condition}
+Holding portfolio weights fixed,
+\[
+\frac{\partial W_{t+1}}{\partial C_t}=- R_{w,t+1}.
+\]
+Current marginal utility is
+\[
+\frac{\partial}{\partial C_t}
+\frac{(C_t-H_t)^{1-\gamma}}{1-\gamma}
+=(C_t-H_t)^{-\gamma}.
+\]
+Since future habit is taken as given,
+\[
+\frac{\partial V_{t+1}}{\partial C_t}
+=\partial_W V_{t+1}\frac{\partial W_{t+1}}{\partial C_t}
+=-\partial_W V_{t+1}R_{w,t+1}.
+\]
+Therefore, the consumption first-order condition is
+\begin{align*}
+0&=(C_t-H_t)^{-\gamma}
++\delta\Et\left[\partial_W V_{t+1}(-R_{w,t+1})\right],\\
+(C_t-H_t)^{-\gamma}
+&=\delta\Et\left[\partial_W V_{t+1}R_{w,t+1}\right].
+\end{align*}
+For the envelope condition, hold the controls and habit fixed.
+The budget constraint gives
+\[
+\frac{\partial W_{t+1}}{\partial W_t}=R_{w,t+1}.
+\]
+Thus,
+\[
+\partial_W V_t=\delta\Et\left[\partial_W V_{t+1}R_{w,t+1}\right].
+\]
+Combining this with the consumption condition gives
+\[
+\partial_W V_t=(C_t-H_t)^{-\gamma}.
+\]
+This also holds at $t+1$:
+\[
+\partial_W V_{t+1}=(C_{t+1}-H_{t+1})^{-\gamma}.
+\]
+
+\subsubsection*{The stochastic discount factor}
+Substituting the next-period envelope condition yields
+\[
+(C_t-H_t)^{-\gamma}
+=\delta\Et\left[(C_{t+1}-H_{t+1})^{-\gamma}R_{w,t+1}\right],
+\]
+which implies
+\[
+1=\Et\left[\delta
+\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}
+R_{w,t+1}\right].
+\]
+Define
+\[
+M_{t+1}=\delta
+\left(\frac{C_{t+1}-H_{t+1}}{C_t-H_t}\right)^{-\gamma}.
+\]
+Then
+\[
+\Et[M_{t+1}R_{w,t+1}]=1.
+\]
+Since
+\[
+S_t=\frac{C_t-H_t}{C_t},\qquad C_t-H_t=C_tS_t,
+\]
+we have
+\[
+\frac{C_{t+1}-H_{t+1}}{C_t-H_t}
+=\frac{C_{t+1}}{C_t}\frac{S_{t+1}}{S_t}.
+\]
+Therefore,
+\[
+M_{t+1}=\delta\left(\frac{C_{t+1}}{C_t}
+\frac{S_{t+1}}{S_t}\right)^{-\gamma}.
+\]
+
+\subsubsection*{Portfolio optimality}
+Holding consumption fixed,
+\[
+\frac{\partial W_{t+1}}{\partial\varpi_{j,t}}
+=(W_t-C_t)xR_{j,t+1}.
+\]
+The portfolio first-order condition is
+\[
+0=\delta\Et\left[\partial_W V_{t+1}(W_t-C_t)xR_{j,t+1}\right].
+\]
+Using the envelope condition gives
+\[
+0=\delta\Et\left[(C_{t+1}-H_{t+1})^{-\gamma}xR_{j,t+1}\right],
+\]
+and hence
+\[
+\Et[M_{t+1}xR_{j,t+1}]=0.
+\]
+
+\subsubsection*{The log SDF and surplus-consumption dynamics}
+Let $s_t=\log S_t$. Taking logs of the SDF gives
+\[
+m_{t+1}=\log\delta-\gamma\Delta c_{t+1}
+-\gamma(s_{t+1}-s_t).
+\]
+Since
+\[
+s_{t+1}=(1-\phi)\bar s+\phi s_t
++\lambda(s_t)\widetilde{\Delta c}_{t+1},
+\]
+we have
+\[
+s_{t+1}-s_t=(1-\phi)(\bar s-s_t)
++\lambda(s_t)\widetilde{\Delta c}_{t+1}.
+\]
+Also,
+\[
+\Delta c_{t+1}=\Et[\Delta c_{t+1}]
++\widetilde{\Delta c}_{t+1}.
+\]
+Substitution gives
+\begin{align*}
+m_{t+1}
+&=\log\delta-\gamma\Et[\Delta c_{t+1}]
+-\gamma(1-\phi)(\bar s-s_t)\\
+&\quad-\gamma\widetilde{\Delta c}_{t+1}
+-\gamma\lambda(s_t)\widetilde{\Delta c}_{t+1}.
+\end{align*}
+Define
+\[
+a_t^{(CC)}=\log\delta-\gamma\Et[\Delta c_{t+1}]
+-\gamma(1-\phi)(\bar s-s_t).
+\]
+Then
+\[
+m_{t+1}=a_t^{(CC)}-\gamma_t\widetilde{\Delta c}_{t+1},
+\qquad \gamma_t=\gamma[1+\lambda(s_t)].
+\]
+
+\endgroup
+
+\clearpage
+\begingroup
 \small
 \subsection*{Question 4(a)}
 
